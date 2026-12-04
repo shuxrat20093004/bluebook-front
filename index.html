@@ -1923,7 +1923,7 @@
       </div>
 
       <!-- Vertical Resizable Divider Line & Proportional Compact Handle -->
-      <div id="splitResizer" class="w-[2px] bg-[#999999] h-full relative flex-shrink-0 cursor-col-resize">
+      <div id="splitResizer" class="w-[4px] bg-[#999999] h-full relative flex-shrink-0 cursor-col-resize">
         <div
           class="w-[11px] h-[22px] bg-[#1a1a1a] rounded-[2.5px] text-white flex items-center justify-center absolute top-[99px] left-1/2 -translate-x-1/2">
           <svg width="11" height="22" viewBox="0 0 11 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1934,7 +1934,7 @@
       </div>
 
       <!-- Right Question & Choices Pane -->
-      <div id="rightQuestionPane" class="h-full overflow-y-auto pt-5 pb-12 pl-[52px] pr-[56px] flex-1">
+      <div id="rightQuestionPane" class="h-full overflow-y-auto pt-5 pb-12 pl-[32px] pr-[45px] flex-1">
         <div id="rightQuestionInnerContainer" class="w-full max-w-[740px]">
           <!-- Question Header Bar (#questionNumberBox, Mark for Review, ABC Eliminator) with white space gap above the dashed line -->
           <div class="w-full question-header-dashed pb-[4.5px] mb-4">
@@ -1958,11 +1958,11 @@
               <!-- ABC Eliminator Toggle Button with Hover Tooltip -->
               <div class="relative group flex items-center">
                 <button type="button" id="abcToggleBtn" onclick="toggleEliminatorMode()"
-                  class="w-[27px] h-[20px] rounded-[3.5px] border border-[#1d1d1d] bg-[#2848c6] text-white text-[9.5px] font-bold cursor-pointer relative flex items-center justify-center p-0 overflow-hidden">
+                  class="w-[27px] h-[20px] rounded-[3.5px] border border-[#4b5563] bg-white text-[#1d1d1d] text-[9.5px] font-bold cursor-pointer relative flex items-center justify-center p-0 overflow-hidden">
                   <span class="tracking-tighter leading-none">ABC</span>
                   <svg id="abcSlashSvg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 27 20"
                     fill="none">
-                    <line x1="3" y1="17" x2="24" y2="3" stroke="#ffffff" stroke-width="1.6" />
+                    <line x1="3" y1="17" x2="24" y2="3" stroke="#1d1d1d" stroke-width="1.4" />
                   </svg>
                 </button>
                 <div
@@ -1980,7 +1980,7 @@
           </div>
 
           <!-- 4 Answer Choice Rows -->
-          <div id="choicesListContainer" class="space-y-3"></div>
+          <div id="choicesListContainer" class="choice-list"></div>
         </div>
       </div>
     </div>

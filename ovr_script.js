@@ -1605,31 +1605,56 @@ function ensureDesmosInitialized() {
     }
 }
 
-// Position the Math question column in a fixed right-half space when Calculator is open (never resizing or shifting when stretching Calculator or opening Reference)
+// Center the Math question column in the space to the right of the calculator.
 function syncMathQuestionWorkspaceLayout() {
     const rightPane = document.getElementById('rightQuestionPane');
     const rightInner = document.getElementById('rightQuestionInnerContainer');
     if (!rightPane || !rightInner) return;
 
+    const resetInnerStyles = () => {
+        rightInner.style.width = '';
+        rightInner.style.maxWidth = '';
+        rightInner.style.marginLeft = '';
+        rightInner.style.marginRight = '';
+        rightInner.style.paddingLeft = '';
+        rightInner.style.paddingRight = '';
+    };
+
     if (currentSectionNum !== 2) {
         rightPane.style.paddingLeft = '52px';
         rightPane.style.paddingRight = '56px';
         rightInner.className = 'w-full max-w-[740px]';
+        resetInnerStyles();
         return;
     }
 
     if (mathCalculatorOpen) {
-        // Fixed right-half space matching 00:00-00:28 in video: stretching Calculator or opening Reference does not move the question column
-        rightPane.style.paddingLeft = '50%';
-        rightPane.style.paddingRight = '36px';
-        rightInner.className = 'w-full max-w-[680px] pl-[24px] pt-2';
+        const calculator = document.getElementById('mathCalculatorModal');
+        const paneRect = rightPane.getBoundingClientRect();
+        const calculatorRect = calculator?.getBoundingClientRect();
+        const calculatorRight = calculatorRect && !calculator.classList.contains('hidden')
+            ? Math.max(0, Math.min(paneRect.width, calculatorRect.right - paneRect.left))
+            : 0;
+
+        rightPane.style.paddingLeft = `${calculatorRight}px`;
+        rightPane.style.paddingRight = '0px';
+        rightInner.className = 'w-full pt-2';
+        rightInner.style.width = '100%';
+        rightInner.style.maxWidth = '656px';
+        rightInner.style.marginLeft = 'auto';
+        rightInner.style.marginRight = 'auto';
+        rightInner.style.paddingLeft = '0px';
+        rightInner.style.paddingRight = '0px';
     } else {
         // Calculator closed: centered single-pane Math layout
         rightPane.style.paddingLeft = '28px';
         rightPane.style.paddingRight = '44px';
         rightInner.className = 'w-full max-w-[650px] mx-auto pt-2';
+        resetInnerStyles();
     }
 }
+
+window.addEventListener('resize', syncMathQuestionWorkspaceLayout);
 
 function switchDesmosMode(mode) {
     activeDesmosMode = mode;
@@ -1736,6 +1761,7 @@ function setupDraggableWindow(modalId, handleId) {
         const newTop = Math.max(56, Math.min(window.innerHeight - 120, origTop + dy));
         modal.style.left = newLeft + 'px';
         modal.style.top = newTop + 'px';
+        if (modalId === 'mathCalculatorModal') syncMathQuestionWorkspaceLayout();
     });
 
     window.addEventListener('mouseup', () => {
@@ -1772,6 +1798,7 @@ setupDraggableWindow('mathReferenceModal', 'refDragHandle');
         const newH = Math.max(240, Math.min(window.innerHeight - 70, startH + (e.clientY - startY)));
         modal.style.width = newW + 'px';
         modal.style.height = newH + 'px';
+        syncMathQuestionWorkspaceLayout();
         if (desmosGraphingInstance) desmosGraphingInstance.resize();
         if (desmosScientificInstance) desmosScientificInstance.resize();
     });
@@ -1791,7 +1818,7 @@ let inCheckYourWorkView = false;
 let testStartedNotificationSent = false;
 let testCompletedNotificationSent = false;
 const notifiedModuleStarts = new Set();
-let eliminatorModeActive = true;
+let eliminatorModeActive = false;
 let examTimerSeconds = 32 * 60;
 let examTimerInterval = null;
 let timerVisible = true;
@@ -2642,7 +2669,7 @@ function renderCurrentQuestion() {
         row.className = 'flex items-center gap-3';
 
         const card = document.createElement('div');
-        card.className = `choice-card flex-1 min-h-[46px] px-3.5 py-2.5 rounded-[6px] ${isSelected ? 'selected' : ''} ${isEliminated ? 'eliminated' : ''}`;
+        card.className = `choice-card flex-1 ${isSelected ? 'selected' : ''} ${isEliminated ? 'eliminated' : ''}`;
         card.onclick = () => selectAnswerChoice(cIdx);
 
         const badge = document.createElement('span');
@@ -2651,7 +2678,7 @@ function renderCurrentQuestion() {
 
         const label = document.createElement('span');
         if (currentSectionNum === 1) {
-            label.className = 'choice-text-span exam-text-target rw-serif-text text-[14.2px] text-[#1a1a1a]';
+            label.className = 'choice-text-span exam-text-target rw-serif-text';
             label.style.fontFamily = "'Noto Serif', 'Source Serif 4', Georgia, 'Times New Roman', serif";
             if (state.choicesHTML[currentQuestionIdx] && state.choicesHTML[currentQuestionIdx][cIdx]) {
                 label.innerHTML = state.choicesHTML[currentQuestionIdx][cIdx];

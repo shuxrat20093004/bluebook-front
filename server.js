@@ -18,10 +18,16 @@ const NOTIFICATION_PATHS = new Set([
   '/api/notifications/status'
 ]);
 const STATIC_FILES = {
-  '/': ['index.html', 'text/html; charset=utf-8'],
-  '/index.html': ['index.html', 'text/html; charset=utf-8'],
-  '/bigfuture_graduates.jpg': ['bigfuture_graduates.jpg', 'image/jpeg']
+  '/bigfuture_graduates.jpg': ['bigfuture_graduates.jpg', 'image/jpeg'],
+  '/my_script.js': ['my_script.js', 'application/javascript; charset=utf-8'],
+  '/ovr_script.js': ['ovr_script.js', 'application/javascript; charset=utf-8'],
+  '/walpaper.png': ['walpaper.png', 'image/png'],
+  '/styles.css': ['styles.css', 'text/css; charset=utf-8']
 };
+
+async function renderIndex() {
+  return fs.promises.readFile(path.join(__dirname, 'index.html'), 'utf8');
+}
 
 function safeEqual(left, right) {
   return crypto.timingSafeEqual(
@@ -325,6 +331,25 @@ function createAppServer(config) {
       }
     }
 
+    if (request.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
+      try {
+        const contents = await renderIndex();
+        const headers = {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Content-Type-Options': 'nosniff'
+        };
+        if (!readSession(request.headers.cookie, config.sessionSecret, activeSessions)) {
+          headers['Set-Cookie'] = createSessionCookie(config, activeSessions);
+        }
+        response.writeHead(200, headers);
+        response.end(contents);
+      } catch (error) {
+        console.error('Failed to assemble index.html:', error);
+        return sendJson(response, 500, { error: 'Page could not be loaded.' });
+      }
+      return;
+    }
+
     if (request.method === 'GET' && STATIC_FILES[pathname]) {
       const [filename, contentType] = STATIC_FILES[pathname];
       fs.readFile(path.join(__dirname, filename), (error, contents) => {
@@ -333,10 +358,6 @@ function createAppServer(config) {
           'Content-Type': contentType,
           'X-Content-Type-Options': 'nosniff'
         };
-        if (filename === 'index.html'
-          && !readSession(request.headers.cookie, config.sessionSecret, activeSessions)) {
-          headers['Set-Cookie'] = createSessionCookie(config, activeSessions);
-        }
         response.writeHead(200, headers);
         response.end(contents);
       });

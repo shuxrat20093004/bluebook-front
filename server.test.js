@@ -102,6 +102,41 @@ test('requires a server-issued local session and forwards allowlisted requests',
   const homepageHtml = await homepage.text();
   assert.match(homepageHtml, /<title>Bluebook™<\/title>/);
   assert.match(homepageHtml, /<script src="\/runtime-config\.js"><\/script>/);
+  assert.doesNotMatch(homepageHtml, /HTML_PART:/);
+  assert.match(homepageHtml, /<div id="serviceDisruptionNotice"/);
+  assert.match(homepageHtml, /collegeboard\.org\/securityupdate/);
+  assert.match(homepageHtml, /id="deviceCheckLoading"/);
+  assert.match(homepageHtml, /id="deviceCheckResults"/);
+  assert.match(homepageHtml, /This Device Meets the Listed Requirements/);
+  assert.match(homepageHtml, /bluebook\.org\/device-check/);
+  for (const requirement of ['Memory', 'Operating system', 'Disk space']) {
+    assert.match(homepageHtml, new RegExp(requirement));
+  }
+  const screenIds = [
+    'bluebookLoginView',
+    'screenHome',
+    'screenWizard',
+    'screenStartCode',
+    'screenExam',
+    'screenModuleOver',
+    'screenBreak',
+    'screenCongrats'
+  ];
+  let previousScreenPosition = -1;
+  for (const screenId of screenIds) {
+    const screenPosition = homepageHtml.indexOf(`id="${screenId}"`);
+    assert.ok(screenPosition > previousScreenPosition, `${screenId} should render in the original order.`);
+    previousScreenPosition = screenPosition;
+  }
+  for (const assetPath of ['/styles.css', '/my_script.js', '/ovr_script.js']) {
+    const asset = await fetch(`${appUrl}${assetPath}`);
+    assert.equal(asset.status, 200);
+    assert.ok((await asset.text()).length > 0);
+  }
+  const wallpaper = await fetch(`${appUrl}/walpaper.png`);
+  assert.equal(wallpaper.status, 200);
+  assert.match(wallpaper.headers.get('content-type'), /image\/png/);
+  assert.ok((await wallpaper.arrayBuffer()).byteLength > 0);
   assert.match(homepage.headers.get('set-cookie'), /HttpOnly/);
   assert.match(homepage.headers.get('set-cookie'), /SameSite=Strict/);
   const cookie = homepage.headers.get('set-cookie').split(';')[0];

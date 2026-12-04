@@ -14,6 +14,7 @@ const defaultCardStreetAddress = document.getElementById('cardStreetAddress')?.t
     .filter(Boolean)
     .join('\n') || '';
 const defaultCardCityCountry = document.getElementById('cardCityCountry')?.textContent.trim() || '';
+const defaultCardTestCenter = document.getElementById('cardTestCenter')?.textContent.trim() || '';
 
 function scheduleDeviceCheckTimeout(callback, delay) {
     const timeout = setTimeout(() => {
@@ -125,6 +126,7 @@ function getAuthenticatedUserName(user) {
 }
 
 function updateUserAddress(user) {
+    const testCenter = document.getElementById('cardTestCenter');
     const streetAddress = document.getElementById('cardStreetAddress');
     const cityCountry = document.getElementById('cardCityCountry');
     if (!streetAddress || !cityCountry) return;
@@ -132,17 +134,20 @@ function updateUserAddress(user) {
     const addressLines = [];
     for (let lineNumber = 1; lineNumber <= 5; lineNumber += 1) {
         const line = user[`addressLine${lineNumber}`];
-        if (typeof line === 'string' && line.trim()) addressLines.push(line.trim());
+        addressLines.push(typeof line === 'string' ? line.trim() : '');
     }
 
-    if (!addressLines.length) return;
-    streetAddress.textContent = addressLines.join('\n');
+    if (!addressLines.some(Boolean)) return;
+    if (testCenter && addressLines[0]) testCenter.textContent = addressLines[0];
+    streetAddress.textContent = addressLines.slice(1).filter(Boolean).join('\n');
     cityCountry.textContent = '';
 }
 
 function resetUserAddress() {
+    const testCenter = document.getElementById('cardTestCenter');
     const streetAddress = document.getElementById('cardStreetAddress');
     const cityCountry = document.getElementById('cardCityCountry');
+    if (testCenter) testCenter.textContent = defaultCardTestCenter;
     if (streetAddress) streetAddress.textContent = defaultCardStreetAddress;
     if (cityCountry) cityCountry.textContent = defaultCardCityCountry;
 }

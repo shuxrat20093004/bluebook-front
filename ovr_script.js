@@ -2642,7 +2642,7 @@ function renderCurrentQuestion() {
         row.className = 'flex items-center gap-3';
 
         const card = document.createElement('div');
-        card.className = `choice-card flex-1 ${isSelected ? 'selected' : ''} ${isEliminated ? 'eliminated' : ''}`;
+        card.className = `choice-card flex-1 min-h-[46px] px-3.5 py-2.5 rounded-[6px] ${isSelected ? 'selected' : ''} ${isEliminated ? 'eliminated' : ''}`;
         card.onclick = () => selectAnswerChoice(cIdx);
 
         const badge = document.createElement('span');
@@ -2651,7 +2651,7 @@ function renderCurrentQuestion() {
 
         const label = document.createElement('span');
         if (currentSectionNum === 1) {
-            label.className = 'choice-text-span exam-text-target rw-serif-text';
+            label.className = 'choice-text-span exam-text-target rw-serif-text text-[14.2px] text-[#1a1a1a]';
             label.style.fontFamily = "'Noto Serif', 'Source Serif 4', Georgia, 'Times New Roman', serif";
             if (state.choicesHTML[currentQuestionIdx] && state.choicesHTML[currentQuestionIdx][cIdx]) {
                 label.innerHTML = state.choicesHTML[currentQuestionIdx][cIdx];

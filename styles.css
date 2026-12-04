@@ -288,14 +288,19 @@ body {
   color: #1a1a1a;
 }
 
+.choice-text-span.rw-serif-text {
+  font-size: 20px;
+}
+
 /* Choice Card Selected & Strikethrough Styles */
 .choice-card {
-  border: 1px solid #757575;
-  border-radius: 6px;
-  padding: 11px 14px;
+  min-height: 60px;
+  border: 1px solid #999999;
+  border-radius: 8px;
+  padding: 12px 20px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
   background-color: #ffffff;
   cursor: pointer;
   transition: background-color 0.1s ease, border-color 0.1s ease;
@@ -309,19 +314,19 @@ body {
 .choice-card.selected {
   border: 2px solid #2848c6;
   background-color: #ffffff;
-  padding: 10px 13px;
+  padding: 11px 19px;
 }
 
 .choice-badge {
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   border-radius: 9999px;
-  border: 1.5px solid #212121;
+  border: 1.5px solid #555555;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: 'Roboto', 'Inter', sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: #212121;
   background-color: #ffffff;

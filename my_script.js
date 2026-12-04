@@ -8,6 +8,12 @@
 let authenticatedUser = null;
 let studentLoginPending = false;
 const deviceCheckTimeouts = new Set();
+const defaultCardStreetAddress = document.getElementById('cardStreetAddress')?.textContent
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(Boolean)
+    .join('\n') || '';
+const defaultCardCityCountry = document.getElementById('cardCityCountry')?.textContent.trim() || '';
 
 function scheduleDeviceCheckTimeout(callback, delay) {
     const timeout = setTimeout(() => {
@@ -118,6 +124,29 @@ function getAuthenticatedUserName(user) {
     return name || (typeof user.email === 'string' && user.email.trim() ? user.email.trim() : 'Student');
 }
 
+function updateUserAddress(user) {
+    const streetAddress = document.getElementById('cardStreetAddress');
+    const cityCountry = document.getElementById('cardCityCountry');
+    if (!streetAddress || !cityCountry) return;
+
+    const addressLines = [];
+    for (let lineNumber = 1; lineNumber <= 5; lineNumber += 1) {
+        const line = user[`addressLine${lineNumber}`];
+        if (typeof line === 'string' && line.trim()) addressLines.push(line.trim());
+    }
+
+    if (!addressLines.length) return;
+    streetAddress.textContent = addressLines.join('\n');
+    cityCountry.textContent = '';
+}
+
+function resetUserAddress() {
+    const streetAddress = document.getElementById('cardStreetAddress');
+    const cityCountry = document.getElementById('cardCityCountry');
+    if (streetAddress) streetAddress.textContent = defaultCardStreetAddress;
+    if (cityCountry) cityCountry.textContent = defaultCardCityCountry;
+}
+
 async function handleStudentFormSubmit(e) {
     e.preventDefault();
     const btn = document.getElementById('studentSubmitBtn');
@@ -161,6 +190,7 @@ async function handleStudentFormSubmit(e) {
         }
 
         authenticatedUser = result.user;
+        updateUserAddress(authenticatedUser);
         updateUserIdentity(getAuthenticatedUserName(authenticatedUser));
         showAppView('screenHome');
     } catch (loginError) {
@@ -229,6 +259,7 @@ function signOutToLogin() {
     const m = document.getElementById('profileMenu');
     if (m) m.classList.add('hidden');
     authenticatedUser = null;
+    resetUserAddress();
     showLoginCard('select');
     showAppView('bluebookLoginView');
 }

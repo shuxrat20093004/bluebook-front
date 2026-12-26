@@ -140,16 +140,16 @@ body {
 
 /* Primary Yellow Pill Button */
 .btn-bb-yellow {
-  background-color: #f2e205;
-  color: #111111;
+  background-color: #FEDB00;
+  color: #141414;
   font-weight: 700;
   border-radius: 999px;
-  border: 1px solid #1e1e1e;
+  border: 1px solid #2c2c2c;
   transition: background-color 0.1s ease;
 }
 
 .btn-bb-yellow:hover {
-  background-color: #e6d600;
+  background-color: #f0cf00;
 }
 
 /* Modal Backdrop & Dialog */
@@ -228,17 +228,19 @@ body {
 .exam-dashed-border-b {
   background-image: var(--bb-color-dashes);
   background-position: bottom left;
-  background-size: 50% 2px;
+  background-size: 360px 2px;
   background-repeat: repeat-x;
 }
 
-/* Custom Radio Button matching Bluebook (#2848c6 when checked) */
-.bb-radio {
+/* Bluebook radio controls */
+.bb-radio,
+.bb-step1-radio,
+.bb-light-radio {
   appearance: none;
   -webkit-appearance: none;
-  width: 17px;
-  height: 17px;
-  border: 1.5px solid #6b7280;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #262626;
   border-radius: 50%;
   background-color: #ffffff;
   display: inline-grid;
@@ -246,38 +248,47 @@ body {
   cursor: pointer;
   flex-shrink: 0;
   margin: 0;
+  box-sizing: border-box;
 }
 
-.bb-radio::before {
+.bb-radio::before,
+.bb-step1-radio::before,
+.bb-light-radio::before {
   content: "";
-  width: 9px;
-  height: 9px;
+  width: 11.5px;
+  height: 11.5px;
   border-radius: 50%;
   transform: scale(0);
   transition: transform 0.1s ease-in-out;
-  background-color: #2848c6;
+  background-color: #0054d6;
 }
 
-.bb-radio:checked {
-  border-color: #2848c6;
+.bb-radio:checked,
+.bb-step1-radio:checked,
+.bb-light-radio:checked {
+  border-color: #262626;
+  background-color: #ffffff;
+  box-shadow: 0 0 5px 1.5px rgba(244, 172, 74, 0.65);
 }
 
-.bb-radio:checked::before {
+.bb-radio:checked::before,
+.bb-step1-radio:checked::before,
+.bb-light-radio:checked::before {
   transform: scale(1);
 }
 
 .exam-dashed-border-t {
   background-image: var(--bb-color-dashes);
   background-position: top left;
-  background-size: 50% 2px;
+  background-size: 360px 2px;
   background-repeat: repeat-x;
 }
 
 .question-header-dashed {
   background-image: var(--bb-color-dashes);
   background-position: bottom left;
-  background-size: 100% 2px;
-  background-repeat: no-repeat;
+  background-size: 360px 2px;
+  background-repeat: repeat-x;
 }
 
 /* Official Reading & Writing passage, prompt, and choice serif font with lining numerals (so 1990 sits flat on the baseline) */
@@ -296,13 +307,12 @@ body {
 }
 
 .choice-card {
-  min-height: 38px;
-  border: 1px solid #999999;
-  border-radius: 6px;
+  border: 1px solid #787878;
+  border-radius: 5px;
   padding: 7px 12px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   background-color: #ffffff;
   cursor: pointer;
   transition: background-color 0.1s ease, border-color 0.1s ease;
@@ -323,21 +333,21 @@ body {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  border: 2px solid #4d4d4d;
+  border: 1.85px solid #424242;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10px;
+  font-family: 'Roboto', 'Inter', sans-serif;
+  font-size: 12px;
   font-weight: 700;
-  color: #4d4d4d;
+  color: #424242;
   background-color: #ffffff;
   flex-shrink: 0;
   line-height: 1;
 }
 
 .choice-text-span.rw-serif-text {
-  font-size: 14.2px;
+  font-size: 13.6px;
 }
 
 .choice-card.selected .choice-badge {
@@ -364,8 +374,8 @@ body {
 /* Official Bluebook Math Typography: Noto Serif prose + KaTeX_Main numbers & equations */
 .math-serif-text {
   font-family: 'Noto Serif', 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  font-size: 14.2px;
-  line-height: 1.58;
+  font-size: 13.6px;
+  line-height: 1.56;
   color: #1a1a1a;
   font-variant-numeric: lining-nums;
   font-feature-settings: "lnum" 1;
@@ -382,10 +392,8 @@ body {
 
 /* Compact Desmos scaling so expression rows, typed text, watermark, and keypad match real Bluebook proportions */
 .desmos-compact-mount {
-  width: 125%;
-  height: 125%;
-  transform: scale(0.8);
-  transform-origin: top left;
+  width: 100%;
+  height: 100%;
 }
 
 /* Exact Bluebook I-beam + 45-deg highlighter cursor with solid chisel tip matching image_f4517a.jpg & edited-image_2.png */
@@ -415,13 +423,13 @@ body {
 
 .highlight-mode-on .exam-text-target::selection,
 .highlight-mode-on .exam-text-target *::selection {
-  background-color: #fae696;
+  background-color: var(--active-hl-selection-bg, #fff3b0);
   color: #111111;
 }
 
 .bb-highlightSpan {
-  background-color: #faeb9e;
-  border-radius: 1px;
+  background-color: transparent;
+  border-radius: 2px;
   padding: 1px 0;
   cursor: pointer;
   position: relative;
@@ -429,21 +437,21 @@ body {
 }
 
 .bb-highlightSpan[data-color="yellow"] {
-  background-color: #faeb9e;
+  background-color: #fff3b0;
 }
 
 .bb-highlightSpan[data-color="yellow"]:hover,
 .bb-highlightSpan[data-color="yellow"].active-editing {
-  background-color: #f4d644;
+  background-color: #f2d24b;
 }
 
 .bb-highlightSpan[data-color="blue"] {
-  background-color: #d2ebf7;
+  background-color: #cce8fa;
 }
 
 .bb-highlightSpan[data-color="blue"]:hover,
 .bb-highlightSpan[data-color="blue"].active-editing {
-  background-color: #8fd0f2;
+  background-color: #82c8f0;
 }
 
 .bb-highlightSpan[data-color="pink"] {
@@ -483,40 +491,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2e205' stroke='%231d1d1d' stroke-width='2'%3E%3Cpath d='M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8l6-6V5a2 2 0 0 0-2-2Z'/%3E%3Cpath d='M14 21v-6h6'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
-}
-
-/* Custom lighter blue radio button for Step 1 Yes/No */
-.bb-light-radio {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
-  border: 1.5px solid #6b7280;
-  border-radius: 9999px;
-  background-color: #ffffff;
-  display: inline-grid;
-  place-content: center;
-  cursor: pointer;
-  margin: 0;
-  flex-shrink: 0;
-}
-
-.bb-light-radio::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  transform: scale(0);
-  transition: transform 0.1s ease-in-out;
-  background-color: #2848c6;
-}
-
-.bb-light-radio:checked {
-  border-color: #2848c6;
-}
-
-.bb-light-radio:checked::before {
-  transform: scale(1);
 }
 
 /* 8-dot Module Over Spinner */
@@ -564,14 +538,9 @@ body {
   border-radius: 9999px;
 }
 
-#breakCountdownContent>div:first-child {
-  position: relative;
-  left: -1px;
-}
-
 /* Login screen proportions shown in the Bluebook sign-in reference */
 #bluebookLoginView {
-  background-image: url("walpaper.png");
+  background-image: url("wallpaper.png");
   background-position: center bottom;
   background-repeat: no-repeat;
   background-size: cover;
@@ -587,8 +556,10 @@ body {
 
 #bluebookLoginView>main {
   flex-direction: column;
-  gap: 30px;
-  padding-bottom: 42px;
+  justify-content: flex-start;
+  gap: 0;
+  padding-top: 53px;
+  padding-bottom: 0;
 }
 
 #testDeviceButtonContainer.device-check-hidden {
@@ -596,12 +567,14 @@ body {
 }
 
 #testDeviceButton {
-  background-color: transparent;
+  background-color: #a9b9e8;
+  border-color: #d4def3;
+  color: #111827;
   transition: background-color 150ms ease;
 }
 
 #testDeviceButton:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: #b7c5ed;
 }
 
 #deviceCheckContainer {
@@ -813,7 +786,7 @@ body {
 }
 
 #serviceDisruptionNotice {
-  display: flex;
+  display: none;
   align-items: flex-start;
   gap: 16px;
   width: 430px;
@@ -880,54 +853,37 @@ body {
 }
 
 #loginCardSelect {
-  width: 430px;
-  min-height: 364px;
-  height: 364px;
+  width: 410px;
+  min-height: 344px;
+  height: 344px;
   border-radius: 15px;
-  padding: 34px 30px 24px;
+  padding: 28px;
   box-shadow: 0 12px 28px rgba(18, 43, 139, 0.24);
 }
 
 #loginCardSelect h1 {
   font-size: 24px;
   line-height: 29px;
-  margin-bottom: 29px;
+  margin-bottom: 31px;
 }
 
 #loginCardSelect button {
-  height: 46px;
+  height: 42px;
   font-size: 13px;
 }
 
 #loginCardSelect .mt-8 {
-  margin-top: 36px;
-  gap: 11px;
+  margin-top: 32px;
+  gap: 10px;
 }
 
 #loginCardSelect .relative.flex.items-center.justify-center {
-  margin-top: 34px;
+  margin-top: 32px;
   margin-bottom: 32px;
 }
 
-#screenWizard>header {
-  height: 48px;
-  flex: none;
-  padding: 0;
-  border-bottom: 1px solid #dedede;
-}
-
-.wizard-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 746px;
-  max-width: calc(100% - 40px);
-  height: 100%;
-  margin: 0 auto;
-}
-
 #screenWizard>main {
-  padding-top: 36px;
+  padding-top: 28px;
   padding-bottom: 0;
 }
 
@@ -937,18 +893,18 @@ body {
 }
 
 #wizardStep1>h1 {
-  font-size: 26.5px;
-  line-height: 39px;
-  margin-bottom: 21px;
+  font-size: 27px;
+  line-height: 1.2;
+  margin-top: 4px;
+  margin-bottom: 24px;
 }
 
 #wizardStep1>div:nth-child(2) {
-  width: 525px;
-  min-height: 265px;
+  width: 524px;
 }
 
 #wizardStep1>div:nth-child(2)>div:first-child {
-  padding: 27px 34px 17px;
+  padding: 26px 34px 18px;
 }
 
 #screenWizard>footer {
@@ -956,8 +912,8 @@ body {
   flex: none;
   justify-content: center;
   width: 100%;
-  height: 83px;
-  min-height: 83px;
+  height: 74px;
+  min-height: 74px;
   padding: 0;
 }
 
@@ -965,10 +921,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 746px;
-  max-width: calc(100% - 40px);
+  width: 780px;
+  max-width: calc(100% - 32px);
   height: 100%;
-  padding-bottom: 5px;
+  padding-bottom: 0;
 }
 
 #screenWizard #wizardBackBtn,
@@ -984,17 +940,19 @@ body {
 }
 
 #screenWizard #wizardBackBtn {
-  border-color: #888888;
-  background-color: #ffffff;
+  border-color: #4a4a4a;
+  background-color: transparent;
+  font-size: 13px;
 }
 
 #screenWizard #wizardNextBtn {
-  border-color: #1e1e1e;
-  background-color: #ffdb00;
+  border-color: #2c2c2c;
+  background-color: #fedb00;
+  font-size: 13px;
 }
 
 #screenWizard #wizardNextBtn:hover {
-  background-color: #e6d600;
+  background-color: #f0cf00;
 }
 
 #wizardProgressGroup {
@@ -1004,18 +962,18 @@ body {
 }
 
 #wizardStepLabel {
-  margin-bottom: 2px;
-  font-size: 13px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
   font-weight: 400;
-  line-height: 20px;
+  line-height: 1;
 }
 
 #wizardProgressGroup>div:last-child {
-  height: 6px;
+  height: 5px;
 }
 
 #wizardStep1 .bb-radio:checked {
-  box-shadow: 0 0 0 2px #e6b95c;
+  box-shadow: 0 0 5px 1.5px rgba(244, 172, 74, 0.65);
 }
 
 #wizardStep5>h1 {

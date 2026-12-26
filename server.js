@@ -21,7 +21,8 @@ const STATIC_FILES = {
   '/bigfuture_graduates.jpg': ['bigfuture_graduates.jpg', 'image/jpeg'],
   '/my_script.js': ['my_script.js', 'application/javascript; charset=utf-8'],
   '/ovr_script.js': ['ovr_script.js', 'application/javascript; charset=utf-8'],
-  '/walpaper.png': ['walpaper.png', 'image/png'],
+  '/wallpaper.png': ['wallpaper.png', 'image/png'],
+  '/walpaper.png': ['wallpaper.png', 'image/png'],
   '/styles.css': ['styles.css', 'text/css; charset=utf-8']
 };
 

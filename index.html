@@ -29,10 +29,10 @@
     class="min-h-screen bg-[#324dc7] flex flex-col justify-between w-full relative overflow-hidden select-none">
 
     <!-- Top Header: Bluebook brand centered above the sign-in card -->
-    <header class="w-full px-6 pt-5 pb-2 flex items-center justify-between relative z-20">
+    <header class="w-full px-[19px] pt-5 pb-2 flex items-center justify-between relative z-20">
       <!-- Center Bluebook Logo -->
       <div
-        class="absolute left-1/2 top-[24px] sm:top-[54px] -translate-x-1/2 inline-flex items-center select-none text-white cursor-pointer whitespace-nowrap">
+        class="absolute left-1/2 top-[24px] sm:top-[62px] -translate-x-1/2 inline-flex items-center select-none text-white cursor-pointer whitespace-nowrap">
         <svg width="40" height="40" viewBox="0 0 22 22" fill="none" class="mr-0 flex-shrink-0">
           <polygon points="1.2,11.8 5.6,10.1 5.6,13.5" fill="#ffffff" />
           <polygon points="6.8,1.5 20.5,14.5 11.8,14.8 6.8,20.8" fill="#ffffff" />
@@ -45,12 +45,12 @@
       <!-- Top Right: Test Your Device Pill Button (Matches Image 1 & 3) -->
       <div id="testDeviceButtonContainer" class="w-[178px] ml-auto flex justify-end invisible sm:visible">
         <button id="testDeviceButton" type="button" onclick="openTestDeviceModal()"
-          class="inline-flex h-[52px] items-center gap-2.5 px-5 rounded-full border border-white/70 text-white text-[13px] font-bold cursor-pointer shadow-sm">
+          class="inline-flex h-[46px] items-center gap-2.5 px-4 rounded-full border text-[13px] font-bold cursor-pointer shadow-sm">
           <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="5" y="4" width="14" height="12" rx="2" />
             <path d="M3 19h18l-2 2H5l-2-2Z" />
           </svg>
-          <span class="whitespace-nowrap underline underline-offset-2">Test Your Device</span>
+          <span class="whitespace-nowrap">Test Your Device</span>
         </button>
       </div>
     </header>
@@ -459,7 +459,7 @@
 
     <!-- Bottom Right Version Tag (Exact match to Image 1 & Image 3) -->
     <div
-      class="absolute bottom-2.5 right-3 bg-[#edf1fc] text-[#1d1d1d] text-[10px] font-semibold px-2 py-0.5 rounded-sm shadow-sm select-none z-30">
+      class="absolute bottom-0 right-[7px] bg-[#edf1fc] text-[#1d1d1d] text-[10px] font-semibold px-[5px] py-1.5 rounded-sm shadow-sm select-none z-30">
       VSN-0.9.730 BT-2026-11-03 10:34
     </div>
   </div>
@@ -472,11 +472,11 @@
     <div>
       <!-- Separate Sticky Top Header Bar -->
       <header id="homeStickyHeader"
-        class="sticky top-0 z-30 w-full bg-[#dfe6f2] pt-3.5 pb-2.5 border-b border-[#d4dce9]/60">
-        <div class="max-w-[780px] mx-auto px-4 flex items-center justify-between">
+        class="sticky top-0 z-30 w-full bg-[#EAEEF7] pt-[18px] pb-[10px]">
+        <div class="max-w-[862px] mx-auto px-4 flex items-center justify-between">
           <!-- Left: 3-piece rounded Bluebook star SVG + Bluebook™ text -->
           <div class="inline-flex items-center select-none">
-            <svg class="w-[21px] h-[21px] mr-1 text-[#2848c6]" viewBox="13 13 74 75" fill="none"
+            <svg class="w-[18.5px] h-[18.5px] mr-1 text-[#2848c6]" viewBox="13 13 74 75" fill="none"
               xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M36.0 18.5 C35.8 15.4 38.0 14.5 39.5 17.5 L81.0 66.8 C82.9 69.0 81.9 70.3 79.5 69.8 L57.3 65.4 L44.4 83.5 C42.8 85.8 41.6 85.0 41.4 82.0 Z"
@@ -484,17 +484,17 @@
               <path d="M33.1 44.1 L34.2 57.7 L16.8 53.0 C14.4 52.3 14.3 50.3 16.6 49.4 Z" fill="currentColor" />
               <path d="M60.7 32.8 L76.8 25.6 C79.1 24.6 80.5 26.3 79.1 28.5 L69.8 43.6 Z" fill="currentColor" />
             </svg>
-            <span class="text-[17.5px] font-bold tracking-[-0.02em] text-[#2848c6] leading-none">Bluebook<sup
-                class="text-[3.5px] font-normal text-[#2848c6] opacity-35 ml-[0.5px] -top-[8.5px]">TM</sup></span>
+            <span class="text-[16px] font-bold tracking-[-0.02em] text-[#2848c6] leading-none">Bluebook<sup
+                class="text-[3.4px] font-normal text-[#2848c6] opacity-40 ml-[0.5px] -top-[8px]">TM</sup></span>
           </div>
 
           <!-- Right: User Profile Display (click for Sign out) -->
           <div class="relative">
             <div id="profileBtn" class="inline-flex items-center gap-2 select-none cursor-pointer"
               onclick="toggleProfileMenu(event)" role="button" aria-haspopup="true">
-              <span id="headerFullName" class="text-[12.5px] font-medium text-[#1f1f1f]">Shukhrat Jurakholov</span>
-              <span class="w-[25px] h-[25px] rounded-full bg-[#121212] inline-flex items-center justify-center">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
+              <span id="headerFullName" class="text-[12px] font-medium text-[#1f1f1f]">Shukhrat Jurakholov</span>
+              <span class="w-[23px] h-[23px] rounded-full bg-[#121212] inline-flex items-center justify-center">
+                <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="8.5" r="3.8"></circle>
                   <path d="M5.5 20c1.5-3.4 4-5 6.5-5s5 1.6 6.5 5"></path>
@@ -512,9 +512,9 @@
       </header>
 
       <!-- Welcome Banner -->
-      <div class="w-full bg-[#dfe6f2] pt-2.5 pb-6">
-        <div class="max-w-[780px] mx-auto px-4">
-          <h1 class="text-[32px] text-[#2848c6] tracking-[-0.01em] leading-[1.2] m-0"
+      <div class="w-full bg-[#EAEEF7] pt-[12px] pb-[28px]">
+        <div class="max-w-[862px] mx-auto px-4">
+          <h1 class="text-[30px] text-[#2848c6] tracking-[-0.01em] leading-[1.2] m-0"
             style="font-family: 'Roboto', sans-serif; font-weight: 300;">
             Welcome, <span id="welcomeFirstName">Shukhrat</span>. Good luck on test day!
           </h1>
@@ -522,55 +522,55 @@
       </div>
 
       <!-- Main Dashboard Content -->
-      <main class="max-w-[780px] mx-auto px-4 pt-6 pb-16">
+      <main class="max-w-[862px] mx-auto px-4 pt-[26px] pb-20">
 
         <!-- SECTION 1: Your Tests -->
         <section>
           <div class="flex items-center justify-between mb-3.5">
-            <div class="flex items-center gap-[12px]">
-              <h2 class="text-[23px] font-bold text-[#1e1e1e] tracking-[-0.015em] leading-none m-0">Your Tests</h2>
+            <div class="flex items-center gap-[11px]">
+              <h2 class="text-[21px] font-bold text-[#1e1e1e] tracking-[-0.015em] leading-none m-0">Your Tests</h2>
               <div
-                class="inline-flex items-center rounded-[8.5px] border border-[#7b7d81] overflow-hidden text-[12.5px] h-[30px] select-none">
+                class="inline-flex items-center rounded-[7.5px] border border-[#7b7d81] overflow-hidden text-[11.5px] h-[27px] select-none">
                 <span
-                  class="bg-[#4e5054] text-white font-normal px-[13px] min-w-[76px] h-full flex items-center justify-center gap-[5.5px]">
-                  <svg class="w-[12.5px] h-[12.5px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  class="bg-[#4e5054] text-white font-normal px-[11px] min-w-[66px] h-full flex items-center justify-center gap-[4px]">
+                  <svg class="w-[11.5px] h-[11.5px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span>Active</span>
                 </span>
                 <span
-                  class="bg-transparent text-[#2b2c2f] font-normal px-[20px] min-w-[66px] h-full flex items-center justify-center">
+                  class="bg-transparent text-[#2b2c2f] font-normal px-[16px] min-w-[56px] h-full flex items-center justify-center">
                   Past
                 </span>
               </div>
             </div>
 
-            <span class="text-[12px] font-semibold text-[#2848c6] decoration-[#2848c6] underline cursor-default">
+            <span class="text-[11.5px] font-semibold text-[#1b53a8] decoration-[#1b53a8] underline cursor-default">
               Don't see your test here?
             </span>
           </div>
 
           <!-- Registered SAT Test Card (388px width matching 2 practice cards below) -->
           <div id="registeredTestCard"
-            class="w-[388px] max-w-full bg-white rounded-[14px] shadow-[0_1px_5px_rgba(0,0,0,0.06)] border border-[#e6e6e6] px-[20px] pt-[18px] pb-[16px]">
-            <h3 class="text-[15.5px] font-bold text-[#1a1a1a] tracking-[-0.01em] mt-0 mb-3"
-              style="font-weight: 700; -webkit-text-stroke: 0.15px #1a1a1a;">SAT</h3>
+            class="w-[380px] max-w-full bg-white rounded-[10px] shadow-[0_1px_5px_rgba(0,0,0,0.06)] border border-[#e6e6e6] px-[22px] pt-[18px] pb-[16px]">
+            <h3 class="text-[15px] font-bold text-[#1a1a1a] tracking-[-0.01em] mt-0 mb-3"
+              style="font-weight: 700;">SAT</h3>
 
             <!-- 2-Column Info Grid matching image_128a0f.jpg -->
-            <div class="grid grid-cols-2 gap-3 text-[11.5px] leading-[1.6]">
+            <div class="grid grid-cols-2 gap-2 text-[11px] leading-[1.58]">
               <!-- Left Column: Date & Times -->
-              <div class="font-medium text-[#2b2b2b]">
+              <div class="font-normal text-[#2b2b2b]">
                 <div><strong class="font-bold text-[#111111]">Date:</strong> Sat, Dec 5, 2026</div>
                 <div><strong class="font-bold text-[#111111]">Arrival Time:</strong> 7:45 a.m. +05</div>
                 <div><strong class="font-bold text-[#111111]">Doors Close:</strong> 8:00 a.m. +05</div>
               </div>
 
               <!-- Right Column: Exam Overview & Test Day Checklist (aligned with Arrival Time & Doors Close) -->
-              <div class="flex flex-col justify-end space-y-1.5 pb-[1px]">
+              <div class="flex flex-col justify-end space-y-1.5 pb-[1px] pl-3">
                 <span
-                  class="flex items-center gap-1.5 text-[#2848c6] decoration-[#2848c6] underline font-semibold cursor-default">
-                  <svg class="w-[14px] h-[14px] flex-shrink-0 text-[#2848c6]" fill="none" stroke="currentColor"
+                  class="flex items-center gap-1.5 text-[#1b53a8] decoration-[#1b53a8] underline font-semibold cursor-default text-[11px]">
+                  <svg class="w-[13px] h-[13px] flex-shrink-0 text-[#1b53a8]" fill="none" stroke="currentColor"
                     stroke-width="1.9" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="9" />
                     <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none" />
@@ -578,8 +578,8 @@
                   <span>Exam Overview</span>
                 </span>
                 <span
-                  class="flex items-center gap-1.5 text-[#2848c6] decoration-[#2848c6] underline font-semibold cursor-default">
-                  <svg class="w-[14px] h-[14px] flex-shrink-0 text-[#2848c6]" fill="none" stroke="currentColor"
+                  class="flex items-center gap-1.5 text-[#1b53a8] decoration-[#1b53a8] underline font-semibold cursor-default text-[11px]">
+                  <svg class="w-[13px] h-[13px] flex-shrink-0 text-[#1b53a8]" fill="none" stroke="currentColor"
                     stroke-width="2.2" viewBox="0 0 24 24">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
@@ -589,7 +589,7 @@
             </div>
 
             <!-- Test Center Location -->
-            <div class="mt-3.5 text-[11.5px] leading-[1.45] font-medium text-[#2b2b2b]">
+            <div class="mt-3.5 text-[11px] leading-[1.48] font-normal text-[#2b2b2b]">
               <div id="cardTestCenter" class="font-bold text-[#111111]">ZAMIN XALQARO MAKTABI</div>
               <div id="cardStreetAddress" class="whitespace-pre-line">YANGIHAYOT DISTRICT
                 YANGIHAYOT MFY
@@ -598,7 +598,7 @@
             </div>
 
             <!-- Testing Accommodations -->
-            <div class="mt-3 text-[11.5px] leading-[1.45] font-medium text-[#2b2b2b]">
+            <div class="mt-3 text-[11px] leading-[1.48] font-normal text-[#2b2b2b]">
               <div class="font-bold text-[#111111]">Testing Accommodations:</div>
               <div>You have no approved accommodations for this test.</div>
             </div>
@@ -608,17 +608,17 @@
 
             <!-- Bottom Row: ONLY clickable button on Home screen -->
             <div class="flex items-center justify-between gap-2.5 pt-0.5">
-              <div class="flex items-center gap-2 text-[11px] font-bold text-[#1d1d1d] leading-[1.35]">
+              <div class="flex items-center gap-2 text-[10.5px] font-bold text-[#1d1d1d] leading-[1.35]">
                 <span
-                  class="w-[18px] h-[18px] rounded-full border border-[#2e6f40] text-[#2e6f40] flex items-center justify-center flex-shrink-0">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  class="w-[17px] h-[17px] rounded-full border border-[#2e6f40] text-[#2e6f40] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </span>
                 <span>On test day, don't wait for your proctor. Check in right away.</span>
               </div>
               <button type="button" id="checkInNowBtn" onclick="startCheckInFlow()"
-                class="btn-bb-yellow px-3.5 py-1.5 text-[11.5px] whitespace-nowrap cursor-pointer">
+                class="btn-bb-yellow px-3.5 py-1.5 text-[11px] whitespace-nowrap cursor-pointer">
                 Check In Now
               </button>
             </div>
@@ -626,40 +626,40 @@
         </section>
 
         <!-- SECTION 2: Practice and Prepare -->
-        <section class="mt-7">
+        <section class="mt-[115px]">
           <div class="flex items-center justify-between mb-3.5">
-            <div class="flex items-center gap-[12px]">
-              <h2 class="text-[23px] font-bold text-[#1e1e1e] tracking-[-0.015em] leading-none m-0">Practice and Prepare
+            <div class="flex items-center gap-[11px]">
+              <h2 class="text-[21px] font-bold text-[#1e1e1e] tracking-[-0.015em] leading-none m-0">Practice and Prepare
               </h2>
               <div
-                class="inline-flex items-center rounded-[8.5px] border border-[#7b7d81] overflow-hidden text-[12.5px] h-[30px] select-none">
+                class="inline-flex items-center rounded-[7.5px] border border-[#7b7d81] overflow-hidden text-[11.5px] h-[27px] select-none">
                 <span
-                  class="bg-[#4e5054] text-white font-normal px-[13px] min-w-[76px] h-full flex items-center justify-center gap-[5.5px]">
-                  <svg class="w-[12.5px] h-[12.5px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  class="bg-[#4e5054] text-white font-normal px-[11px] min-w-[66px] h-full flex items-center justify-center gap-[4px]">
+                  <svg class="w-[11.5px] h-[11.5px] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                   <span>Active</span>
                 </span>
                 <span
-                  class="bg-transparent text-[#2b2c2f] font-normal px-[20px] min-w-[66px] h-full flex items-center justify-center">
+                  class="bg-transparent text-[#2b2c2f] font-normal px-[16px] min-w-[56px] h-full flex items-center justify-center">
                   Past
                 </span>
               </div>
             </div>
 
-            <span class="text-[12px] font-semibold text-[#2848c6] decoration-[#2848c6] underline cursor-default">
+            <span class="text-[11.5px] font-semibold text-[#1b53a8] decoration-[#1b53a8] underline cursor-default">
               Learn more about practice
             </span>
           </div>
 
           <!-- Two side-by-side non-clickable cards matching 388px width of SAT card above -->
-          <div class="w-[388px] max-w-full grid grid-cols-2 gap-[16px]">
+          <div class="w-[380px] max-w-full grid grid-cols-2 gap-[18px]">
 
             <!-- Card 1: Test Preview -->
             <div
-              class="w-[186px] h-[176px] bg-white rounded-[14px] shadow-[0_1px_5px_rgba(0,0,0,0.06)] border border-[#e6e6e6] flex flex-col items-center justify-center p-4 select-none">
-              <svg width="96" height="80" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              class="w-[181px] h-[170px] bg-white rounded-[10px] shadow-[0_1px_5px_rgba(0,0,0,0.06)] border border-[#e6e6e6] flex flex-col items-center justify-center p-4 select-none">
+              <svg width="94" height="78" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <clipPath id="tpBrowserBodyClip">
                     <rect x="19" y="46" width="56" height="47" rx="4" />
@@ -732,8 +732,8 @@
 
             <!-- Card 2: Full-Length Practice -->
             <div
-              class="w-[186px] h-[176px] bg-white rounded-[14px] shadow-[0_1px_5px_rgba(0,0,0,0.06)] border border-[#e6e6e6] flex flex-col items-center justify-center p-4 select-none">
-              <svg width="96" height="80" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              class="w-[181px] h-[170px] bg-white rounded-[10px] shadow-[0_1px_5px_rgba(0,0,0,0.06)] border border-[#e6e6e6] flex flex-col items-center justify-center p-4 select-none">
+              <svg width="94" height="78" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <clipPath id="flpBrowserBodyClip">
                     <rect x="26" y="18" width="78" height="70" rx="5" />
@@ -781,19 +781,19 @@
 
         <!-- SECTION 3: Explore BigFuture (Full container width card matching image_1289ee.jpg) -->
         <section class="mt-8">
-          <h2 class="text-[22px] font-bold text-[#1d1d1d] tracking-[-0.01em] m-0 mb-3.5">Explore BigFuture</h2>
+          <h2 class="text-[21px] font-bold text-[#1d1d1d] tracking-[-0.01em] m-0 mb-3.5">Explore BigFuture</h2>
           <div
-            class="w-full bg-white rounded-[14px] shadow-[0_1px_5px_rgba(0,0,0,0.06)] border border-[#e6e6e6] overflow-hidden flex flex-col sm:flex-row items-stretch min-h-[152px] select-none">
+            class="w-full bg-white rounded-[10px] shadow-[0_1px_5px_rgba(0,0,0,0.06)] border border-[#e6e6e6] overflow-hidden flex flex-col sm:flex-row items-stretch min-h-[144px] select-none">
             <!-- Content Area: Plan for Life After High School -->
-            <div class="flex-1 px-7 py-5 flex flex-col justify-center">
-              <h3 class="text-[15.5px] font-bold text-[#1d1d1d] m-0 mb-2">Plan for Life After High School</h3>
-              <p class="text-[12.5px] leading-[1.5] text-[#222222] m-0 mb-4 max-w-[475px]">
+            <div class="flex-1 px-6 py-4 flex flex-col justify-center">
+              <h3 class="text-[14.5px] font-bold text-[#1d1d1d] m-0 mb-1.5">Plan for Life After High School</h3>
+              <p class="text-[12px] leading-[1.5] text-[#222222] m-0 mb-3.5 max-w-[460px]">
                 Whether you're interested in a four-year university, community college, or career training, BigFuture
                 has what you need to start planning your future, your way.
               </p>
               <div>
                 <span
-                  class="inline-block px-4 py-1.5 rounded-full border border-[#555555] bg-white text-[11.5px] font-bold text-[#1d1d1d] cursor-default">
+                  class="inline-block px-3.5 py-1 rounded-full border border-[#555555] bg-white text-[11px] font-bold text-[#1d1d1d] cursor-default">
                   Go to BigFuture
                 </span>
               </div>
@@ -805,9 +805,9 @@
       </main>
     </div>
 
-    <!-- Bottom Right Pinned Version Label matching image_1289ee.jpg & image_128a0f.jpg -->
+    <!-- Bottom Full-Width Status Bar -->
     <footer
-      class="fixed bottom-1.5 right-3.5 z-20 pointer-events-none text-[10px] text-[#4b5563] font-normal select-none">
+      class="fixed bottom-0 left-0 right-0 h-[22px] bg-[#efefef] border-t border-[#e2e2e2] px-3.5 z-30 pointer-events-none flex items-center justify-end text-[10px] text-[#555555] font-normal select-none">
       <span>VSN-0.9.730 BT-2026-11-03 10:34</span>
     </footer>
   </div>
@@ -815,27 +815,25 @@
   <!-- ===================================================================== -->
   <!-- VIEW 2: CHECK-IN WIZARD (#screenWizard — Steps 1 to 8)                -->
   <!-- ===================================================================== -->
-  <div id="screenWizard" class="hidden min-h-screen bg-[#fafafa] flex-col justify-between w-full">
+  <div id="screenWizard" class="hidden min-h-screen bg-[#f8f8f8] flex-col justify-between w-full">
     <!-- Top Help & Return to Home Bar -->
-    <header class="w-full flex items-center bg-[#fafafa]">
-      <div class="wizard-header-inner">
-        <button type="button"
-          class="flex items-center gap-2.5 text-[12px] font-medium text-[#1f1f1f] bg-transparent border-0 cursor-pointer hover:opacity-80">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9.5" />
-            <path d="M9.5 9.2a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2.1-2.3 3.4" />
-            <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+    <header class="w-full bg-[#f4f4f4] border-b border-[#dcdcdc]">
+      <div class="w-full max-w-[780px] mx-auto px-4 h-[46px] flex items-center justify-between">
+        <button type="button" class="flex items-center gap-[10px] text-[13px] font-normal text-[#1f1f1f] bg-transparent border-0 cursor-pointer hover:opacity-80 p-0">
+          <svg class="w-[17px] h-[17px] text-[#1f1f1f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35">
+            <circle cx="12" cy="12" r="9.6"/>
+            <path d="M9.6 9.3a2.4 2.4 0 0 1 4.7.7c0 1.5-2.3 2.0-2.3 3.4" stroke-linecap="round"/>
+            <circle cx="12" cy="17.1" r="0.85" fill="currentColor" stroke="none"/>
           </svg>
           <span>Help</span>
         </button>
 
-        <button type="button" onclick="returnToHomeDashboard()"
-          class="flex items-center gap-3 text-[12px] font-medium text-[#1f1f1f] bg-transparent border-0 cursor-pointer hover:opacity-80">
+        <button type="button" onclick="returnToHomeDashboard()" class="flex items-center gap-[8px] text-[13px] font-normal text-[#1f1f1f] bg-transparent border-0 cursor-pointer hover:opacity-80 p-0">
           <span>Return to Home</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 10.5L12 3l9 7.5" />
-            <path d="M5 9.5V20h14V9.5" />
-            <path d="M9.5 20v-6h5v6" />
+          <svg class="w-[16px] h-[16px] text-[#1f1f1f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round">
+            <path d="M4.5 10.2L12 3.5l7.5 6.7V20h-15V10.2z"/>
+            <path d="M9.8 20v-6.2h4.4V20"/>
+            <circle cx="12" cy="9.6" r="0.9" fill="currentColor" stroke="none"/>
           </svg>
         </button>
       </div>
@@ -881,13 +879,13 @@
           <!-- Yes / No Radio Row -->
           <div class="grid grid-cols-2 h-[46px] border-t border-[#d6d6d6]">
             <label id="personalYesLabel"
-              class="flex items-center justify-center gap-2.5 h-full cursor-pointer bg-[#cbdcf0] text-[13px] font-semibold text-[#1d1d1d]"
+              class="flex items-center justify-center gap-[9px] h-full cursor-pointer bg-[#cbdcf0] text-[13.5px] font-bold text-[#141414]"
               onclick="selectPersonalConfirm(true)">
               <input type="radio" name="personalCorrect" checked class="bb-radio" />
               <span>Yes</span>
             </label>
             <label id="personalNoLabel"
-              class="flex items-center justify-center gap-2.5 h-full cursor-pointer bg-white border-l border-[#d6d6d6] text-[13px] font-semibold text-[#1d1d1d]"
+              class="flex items-center justify-center gap-[9px] h-full cursor-pointer bg-white border-l border-[#cccccc] text-[13.5px] font-bold text-[#141414]"
               onclick="selectPersonalConfirm(false)">
               <input type="radio" name="personalCorrect" class="bb-radio" />
               <span>No</span>
@@ -1303,26 +1301,16 @@
   <!-- VIEW 3: START CODE SCREEN (#screenStartCode)                          -->
   <!-- ===================================================================== -->
   <div id="screenStartCode" class="hidden min-h-screen bg-[#dff0ea] flex-col justify-between w-full">
-    <!-- Top Bar -->
-    <header class="w-full px-5 py-3 flex items-center justify-between bg-white border-b border-[#e5e7eb]">
+    <!-- Top Help Link -->
+    <header class="w-full px-7 py-3.5 flex items-center justify-start bg-transparent">
       <button type="button"
-        class="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#1f1f1f] bg-transparent border-0 cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        class="inline-flex items-center gap-2 text-[13px] font-medium text-[#1f1f1f] bg-transparent border-0 cursor-pointer p-0">
+        <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <circle cx="12" cy="12" r="9.5" />
-          <path d="M9.5 9.2a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2.1-2.3 3.4" />
-          <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+          <path d="M9.5 9.2a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2.1-2.3 3.4" stroke-linecap="round" />
+          <circle cx="12" cy="17" r="0.85" fill="currentColor" stroke="none" />
         </svg>
         <span>Help</span>
-      </button>
-
-      <button type="button" onclick="returnToHomeDashboard()"
-        class="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#1f1f1f] bg-transparent border-0 cursor-pointer">
-        <span>Return to Home</span>
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 10.5L12 3l9 7.5" />
-          <path d="M5 9.5V20h14V9.5" />
-          <path d="M9.5 20v-6h5v6" />
-        </svg>
       </button>
     </header>
 
@@ -1357,7 +1345,7 @@
 
       <!-- Start Test Pill Button -->
       <button type="button" id="startTestBtn" onclick="handleStartTestClick()" disabled
-        class="px-6 py-2 text-[12.5px] font-bold rounded-full border border-[#9ca3af] bg-[#ede580] text-[#555555] cursor-not-allowed transition">
+        class="px-6 py-2 text-[12.5px] font-bold rounded-full border border-[#b5b9c0] bg-[#e2e5e9] text-[#757575] cursor-not-allowed transition">
         Start Test
       </button>
     </main>
@@ -1381,12 +1369,12 @@
   <div id="screenExam"
     class="hidden h-screen bg-white flex-col justify-between w-full overflow-hidden select-none relative">
 
-    <!-- Top Exam Header (Light Blue-Gray #eaedf5 above the dashed border) -->
+    <!-- Top Exam Header (White background above the dashed border) -->
     <header
-      class="h-[62px] w-full bg-[#eaedf5] exam-dashed-border-b px-6 flex items-center justify-between relative z-20">
+      class="h-[62px] w-full bg-white exam-dashed-border-b px-8 flex items-center justify-between relative z-30 flex-shrink-0">
       <!-- Top-Right Real Battery Percentage Indicator (above More button, matching image_072943.jpg) -->
       <div
-        class="absolute top-[3px] right-[24px] inline-flex items-center gap-1 text-[10.5px] font-medium text-[#2b2b2b] select-none pointer-events-none">
+        class="absolute top-[5px] right-[22px] inline-flex items-center gap-1 text-[10.5px] font-medium text-[#2b2b2b] select-none pointer-events-none">
         <span class="real-battery-pct">95%</span>
         <svg class="w-[19px] h-[10px] text-[#2b2b2b]" viewBox="0 0 20 12" fill="none">
           <rect x="1" y="1.5" width="15" height="9" rx="1.4" stroke="currentColor" stroke-width="1.35" />
@@ -1420,40 +1408,39 @@
       </div>
 
       <!-- Right: Section 1 (Highlights & Notes) OR Section 2 (Calculator + Reference) + More -->
-      <div class="flex items-center gap-2.5 relative self-end pb-[2px]">
+      <div class="flex items-center gap-2 relative self-end pb-[4px]">
         <!-- SECTION 1 ONLY: Highlights & Notes -->
         <div id="highlightsNotesWrapper" class="relative">
           <button type="button" id="highlightsNotesBtn" onclick="toggleHighlightMode()"
-            class="flex flex-col items-center justify-center px-2.5 py-1 rounded-t-[3px] text-[10.5px] font-medium text-[#1d1d1d] bg-transparent border-0 border-b-[2.5px] border-transparent cursor-pointer hover:bg-[#ebebeb] transition-colors">
+            class="flex flex-col items-center justify-center px-2.5 py-1 rounded-t-[3px] text-[11px] font-normal text-[#1d1d1d] bg-transparent border-0 border-b-[2.5px] border-transparent cursor-pointer hover:bg-black/5 transition-colors">
             <div class="flex items-center gap-[5px] mb-0.5">
-              <!-- Highlighter Icon matching image_f4515e.jpg & edited-image_2.png -->
-              <svg class="w-[15px] h-[15px]" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="3.2,18.4 7.5,18.4 8.9,16.1 6.6,13.8" fill="currentColor" />
-                <path d="M14.8 3.2 L19.2 7.6 L13.0 13.8 L10.1 14.1 L8.5 12.5 L8.5 9.5 Z" stroke="currentColor"
-                  stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
-                <line x1="8.5" y1="9.5" x2="13.0" y2="13.8" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" />
-                <line x1="9.6" y1="17.7" x2="19.2" y2="17.7" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" />
+              <svg class="w-[15px] h-[15px] text-[#1d1d1d]" viewBox="0 0 20 20" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="2.2,17.2 6.0,17.2 7.2,14.8 4.8,12.4" fill="currentColor" />
+                <line x1="2.2" y1="17.2" x2="15.8" y2="17.2" stroke="currentColor" stroke-width="1.35"
+                  stroke-linecap="square" />
+                <path d="M5.5 10.1 L12.3 3.3 C12.8 2.8 13.5 2.8 14.0 3.3 L16.7 6.0 C17.2 6.5 17.2 7.2 16.7 7.7 L9.9 14.5 L7.2 14.5 L5.5 12.8 Z"
+                  stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+                <line x1="5.7" y1="10.3" x2="9.7" y2="14.3" stroke="currentColor" stroke-width="1.25" />
               </svg>
-              <!-- Note Document Icon with bottom-right folded corner & 2 top lines matching image_f4515e.jpg -->
-              <svg class="w-[15px] h-[15px]" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M4 3.2 H18 C18.4 3.2 18.8 3.6 18.8 4 V13.6 L14.2 18.2 H4 C3.6 18.2 3.2 17.8 3.2 17.4 V4 C3.2 3.6 3.6 3.2 4 3.2 Z"
-                  stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M13.8 18.2 V13.6 H18.8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
-                <line x1="6.8" y1="7.2" x2="15.2" y2="7.2" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" />
-                <line x1="6.8" y1="10.4" x2="15.2" y2="10.4" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" />
+              <svg class="w-[14px] h-[15px] text-[#1d1d1d]" viewBox="0 0 20 20" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.8 3.0 H16.8 V13.2 L12.8 17.2 H2.8 Z" stroke="currentColor" stroke-width="1.35"
+                  stroke-linejoin="round" />
+                <path d="M12.6 17.2 V13.0 H16.8" stroke="currentColor" stroke-width="1.25"
+                  stroke-linejoin="round" />
+                <line x1="5.8" y1="6.7" x2="13.8" y2="6.7" stroke="currentColor" stroke-width="1.35"
+                  stroke-linecap="square" />
+                <line x1="5.8" y1="9.5" x2="13.8" y2="9.5" stroke="currentColor" stroke-width="1.35"
+                  stroke-linecap="square" />
               </svg>
             </div>
-            <span>Highlights &amp; Notes</span>
+            <span class="leading-none">Highlights &amp; Notes</span>
           </button>
 
           <!-- "Highlight mode on:" Dark Tooltip matching image_f98e03.jpg -->
           <div id="highlightModeTooltip"
-            class="hidden absolute right-[-24px] top-[47px] w-[195px] bg-[#3b3e42] text-white rounded-[6px] px-3.5 py-2.5 shadow-[0_6px_18px_rgba(0,0,0,0.28)] z-50 text-left pointer-events-none">
+                class="hidden absolute top-[50px] -right-[14px] w-[205px] bg-[#2c3038] text-white text-[12px] leading-[1.38] px-3.5 py-2.5 rounded-[5px] shadow-[0_4px_14px_rgba(0,0,0,0.3)] z-50 pointer-events-none text-left">
             <!-- Top Triangle Caret -->
             <div class="w-2.5 h-2.5 bg-[#3b3e42] rotate-45 absolute -top-[5px] right-[72px]"></div>
             <div class="text-[12px] leading-[1.38] font-normal">
@@ -1465,8 +1452,8 @@
 
         <!-- SECTION 2 ONLY: Calculator Button -->
         <button type="button" id="mathCalculatorBtn" onclick="toggleMathCalculator()"
-          class="hidden flex-col items-center justify-center px-2.5 py-1 rounded-t-[3px] text-[10.5px] font-medium text-[#1d1d1d] bg-transparent border-0 border-b-[2.5px] border-transparent cursor-pointer hover:bg-[#ebebeb] transition-colors">
-          <svg class="w-[15px] h-[16px] mb-0.5 text-[#1d1d1d]" viewBox="0 0 20 22" fill="none"
+          class="hidden flex-col items-center justify-center px-2.5 py-1 rounded-t-[3px] text-[11px] font-normal text-[#1d1d1d] bg-transparent border-0 border-b-[2.5px] border-transparent cursor-pointer hover:bg-black/5 transition-colors">
+          <svg class="w-[14px] h-[15px] mb-[2px] text-[#1d1d1d]" viewBox="0 0 20 22" fill="none"
             xmlns="http://www.w3.org/2000/svg">
             <rect x="2.5" y="1.5" width="15" height="19" rx="2" stroke="currentColor" stroke-width="1.6" />
             <rect x="5" y="4" width="10" height="4" rx="0.6" stroke="currentColor" stroke-width="1.3" />
@@ -1485,9 +1472,9 @@
 
         <!-- SECTION 2 ONLY: Reference (X²) Button -->
         <button type="button" id="mathReferenceBtn" onclick="toggleMathReference()"
-          class="hidden flex-col items-center justify-center px-2.5 py-1 rounded-t-[3px] text-[10.5px] font-medium text-[#1d1d1d] bg-transparent border-0 border-b-[2.5px] border-transparent cursor-pointer hover:bg-[#ebebeb] transition-colors">
+          class="hidden flex-col items-center justify-center px-2.5 py-1 rounded-t-[3px] text-[11px] font-normal text-[#1d1d1d] bg-transparent border-0 border-b-[2.5px] border-transparent cursor-pointer hover:bg-black/5 transition-colors">
           <div
-            class="h-[16px] mb-0.5 flex items-center justify-center font-serif italic font-extrabold text-[14.5px] leading-none text-[#1d1d1d]"
+            class="h-[15px] mb-[2px] flex items-center justify-center font-serif italic font-extrabold text-[14px] leading-none text-[#1d1d1d]"
             style="font-family: Georgia, 'Times New Roman', serif;">
             X<sup class="not-italic font-bold text-[9.5px] -top-[5px] ml-[0.5px]">2</sup>
           </div>
@@ -1495,13 +1482,13 @@
         </button>
 
         <button type="button"
-          class="flex flex-col items-center justify-center px-2 py-1 text-[10.5px] font-medium text-[#1d1d1d] bg-transparent border-0 border-b-[2.5px] border-transparent cursor-pointer hover:bg-[#ebebeb]">
-          <svg class="w-3.5 h-4 mb-0.5" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5" r="1.8" />
-            <circle cx="12" cy="12" r="1.8" />
-            <circle cx="12" cy="19" r="1.8" />
+          class="flex flex-col items-center justify-center px-2 py-1 text-[11px] font-normal text-[#1d1d1d] bg-transparent border-0 border-b-[2.5px] border-transparent cursor-pointer hover:bg-black/5">
+          <svg class="w-3.5 h-[14px] mb-[2px]" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="1.65" />
+            <circle cx="12" cy="12" r="1.65" />
+            <circle cx="12" cy="19" r="1.65" />
           </svg>
-          <span>More</span>
+          <span class="leading-none">More</span>
         </button>
       </div>
     </header>
@@ -1510,7 +1497,7 @@
     <!-- FLOATING DESMOS CALCULATOR WINDOW (#mathCalculatorModal)            -->
     <!-- =================================================================== -->
     <div id="mathCalculatorModal"
-      class="hidden fixed top-[66px] left-[14px] bottom-[58px] w-[360px] max-w-[92vw] bg-white border border-[#9ca3af] shadow-[0_8px_26px_rgba(0,0,0,0.24)] z-40 flex-col select-none">
+      class="hidden fixed top-[62px] left-[28px] bottom-[54px] w-[380px] max-w-[94vw] bg-white border border-[#9ca3af] shadow-[0_8px_26px_rgba(0,0,0,0.24)] z-[100] flex-col select-none">
       <!-- Top Dark Calculator Bar -->
       <div id="calcDragHandle"
         class="h-[38px] bg-[#1a1f2c] text-white px-2.5 flex items-center justify-between cursor-move flex-shrink-0">
@@ -1571,7 +1558,7 @@
 
       <!-- Bottom-Right Circular Resize Handle matching 01:20 in video (connected double-headed diagonal arrow ↖↘) -->
       <div id="calcResizeHandle"
-        class="w-[24px] h-[24px] rounded-full bg-white border border-[#b0b5bd] shadow-[0_1px_4px_rgba(0,0,0,0.22)] flex items-center justify-center absolute -bottom-[9px] -right-[9px] cursor-nwse-resize z-50">
+        class="w-[24px] h-[24px] rounded-full bg-white border border-[#b0b5bd] shadow flex items-center justify-center absolute -bottom-[9px] -right-[9px] cursor-nwse-resize z-50">
         <svg class="w-[14px] h-[14px] text-[#111111]" viewBox="0 0 24 24" fill="none"
           xmlns="http://www.w3.org/2000/svg">
           <line x1="6.5" y1="6.5" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -1585,7 +1572,7 @@
     <!-- FLOATING MATH REFERENCE SHEET WINDOW (#mathReferenceModal)          -->
     <!-- =================================================================== -->
     <div id="mathReferenceModal"
-      class="hidden fixed top-[66px] right-[14px] bottom-[58px] w-[350px] max-w-[92vw] bg-white border border-[#9ca3af] shadow-[0_8px_26px_rgba(0,0,0,0.24)] z-40 flex-col select-none">
+      class="hidden fixed top-[62px] right-[18px] bottom-[54px] w-[350px] max-w-[92vw] bg-white border border-[#9ca3af] shadow-[0_8px_26px_rgba(0,0,0,0.24)] z-[100] flex-col select-none">
       <!-- Top Dark Header Bar -->
       <div id="refDragHandle"
         class="h-[38px] bg-[#1a1f2c] text-white px-3.5 flex items-center justify-between cursor-move flex-shrink-0">
@@ -1811,27 +1798,27 @@
 
     <!-- Floating Bluebook White Pill Highlight Toolbar -->
     <div id="highlightEditorPopover" onmousedown="if (event.target.tagName !== 'TEXTAREA') event.preventDefault();"
-      class="hidden fixed z-50 flex-col items-center">
+      class="hidden fixed z-[145] flex-col bg-[#f7f7f7] border border-[#b8b8b8] rounded-[10px] shadow-[0_3px_12px_rgba(0,0,0,0.18)] px-3 py-1.5 select-none">
       <div
-        class="bg-white border border-[#9ca3af] rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.18)] px-2.5 py-1.5 flex items-center gap-2">
+        class="flex items-center gap-2.5">
         <!-- Yellow Circle Swatch -->
         <button type="button" id="hlSwatchYellow" onclick="handleToolbarColorClick('yellow')"
-          class="w-[29px] h-[29px] rounded-full bg-[#efe19c] border border-[#666666] cursor-pointer flex items-center justify-center p-0 transition-transform hover:scale-105"
+          class="w-[29px] h-[29px] rounded-full bg-[#f7e9a0] border border-[#555555] cursor-pointer flex items-center justify-center p-0"
           title="Yellow highlight"></button>
 
         <!-- Blue Circle Swatch -->
         <button type="button" id="hlSwatchBlue" onclick="handleToolbarColorClick('blue')"
-          class="w-[29px] h-[29px] rounded-full bg-[#cce3f0] border border-[#666666] cursor-pointer flex items-center justify-center p-0 transition-transform hover:scale-105"
+          class="w-[29px] h-[29px] rounded-full bg-[#c7e4f7] border border-[#555555] cursor-pointer flex items-center justify-center p-0"
           title="Blue highlight"></button>
 
         <!-- Pink Circle Swatch -->
         <button type="button" id="hlSwatchPink" onclick="handleToolbarColorClick('pink')"
-          class="w-[29px] h-[29px] rounded-full bg-[#f2d5e5] border border-[#666666] cursor-pointer flex items-center justify-center p-0 transition-transform hover:scale-105"
+          class="w-[29px] h-[29px] rounded-full bg-[#f2d5e5] border border-[#555555] cursor-pointer flex items-center justify-center p-0"
           title="Pink highlight"></button>
 
         <!-- Underline Style Button (U with solid/dashed/dotted lines + chevron) -->
         <button type="button" id="hlUnderlineBtn" onclick="handleToolbarUnderlineClick()"
-          class="h-[28px] px-1.5 rounded-[5px] hover:bg-gray-100 text-[#1d1d1d] flex items-center justify-center gap-0.5 cursor-pointer border-0 bg-transparent"
+          class="h-[28px] px-1.5 rounded-[5px] hover:bg-black/5 bg-transparent text-[#1d1d1d] inline-flex items-center justify-center gap-0.5 cursor-pointer border-0"
           title="Underline">
           <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
             <text x="6.5" y="10.5" text-anchor="middle" fill="#1d1d1d" font-family="Roboto, Inter, sans-serif"
@@ -1852,7 +1839,7 @@
 
         <!-- Circular Trash Delete Button -->
         <button type="button" onclick="deleteActiveHighlight()"
-          class="w-[28px] h-[28px] rounded-full border border-[#757575] bg-white hover:bg-gray-100 text-[#1d1d1d] flex items-center justify-center cursor-pointer p-0"
+          class="w-[28px] h-[28px] rounded-[5px] hover:bg-black/5 bg-transparent text-[#1d1d1d] flex items-center justify-center cursor-pointer border-0 p-0"
           title="Remove highlight">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <polyline points="3 6 5 6 21 6" />
@@ -1864,7 +1851,7 @@
 
         <!-- Circular Add Note (+) Button -->
         <button type="button" id="hlNoteToggleBtn" onclick="handleToolbarNoteClick()"
-          class="w-[28px] h-[28px] rounded-full border border-[#757575] bg-white hover:bg-gray-100 text-[#1d1d1d] flex items-center justify-center cursor-pointer p-0"
+          class="w-[28px] h-[28px] rounded-[5px] hover:bg-black/5 bg-transparent text-[#1d1d1d] flex items-center justify-center cursor-pointer border-0 p-0"
           title="Add note">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
             stroke-linecap="round" stroke-linejoin="round">
@@ -1878,9 +1865,9 @@
 
       <!-- Expandable Note Input Drawer -->
       <div id="highlightNoteDrawer"
-        class="hidden mt-1.5 bg-white border border-[#9ca3af] rounded-[8px] shadow-[0_6px_18px_rgba(0,0,0,0.2)] p-2.5 w-[240px]">
+        class="hidden mt-2 pt-2 border-t border-[#dcdcdc] w-[235px]">
         <textarea id="highlightNoteInput" rows="3" placeholder="Type a note..." oninput="saveActiveHighlightNote()"
-          class="w-full text-[12px] bg-white text-[#1d1d1d] border border-[#9ca3af] rounded-[4px] p-2 focus:outline-none focus:border-[#324dc7] resize-none"
+          class="w-full text-[12px] p-2 border border-[#9ca3af] rounded-[5px] focus:outline-none focus:border-[#2848c6] resize-none bg-white"
           style="user-select: text; -webkit-user-select: text;"></textarea>
         <div class="flex justify-end mt-1.5">
           <button type="button" onclick="closeHighlightEditor()"
@@ -1890,15 +1877,16 @@
     </div>
 
     <!-- Dimmed Background Backdrop when Directions Modal is Open -->
-    <div id="directionsBackdrop" onclick="toggleDirectionsModal(false)"
-      class="hidden fixed inset-0 top-[56px] bg-black/20 z-30"></div>
+    <div id="directionsBackdrop" onclick="if (!waitingForDirectionsCloseToStartTimer) toggleDirectionsModal(false)"
+      class="hidden fixed top-[62px] left-0 right-0 bottom-0 bg-black/35 z-[115]"></div>
 
     <!-- Full-Height Directions Modal (#directionsModal) -->
     <div id="directionsModal"
-      class="hidden fixed top-[55px] left-[18px] bottom-[10px] w-[620px] max-w-[92vw] bg-white border border-[#c8c8c8] rounded-[4px] shadow-[0_8px_28px_rgba(0,0,0,0.22)] z-40 flex-col justify-between p-6">
-      <div class="w-3 h-3 bg-white border-l border-t border-[#c8c8c8] rotate-45 absolute -top-[7px] left-[36px]"></div>
-      <div id="directionsModalBody" class="text-[13.5px] leading-[1.6] text-[#1d1d1d] space-y-3"
-        style="font-family: Georgia, 'Times New Roman', serif;">
+      class="hidden fixed top-[69px] left-[32px] bottom-[16px] w-[calc(50%-14px)] bg-white border border-[#c8c8c8] rounded-[2px] shadow-[0_6px_22px_rgba(0,0,0,0.22)] px-7 pt-6 pb-4 z-[120] flex-col justify-between">
+      <svg class="absolute -top-[11px] left-[18px] w-[22px] h-[12px] pointer-events-none" viewBox="0 0 22 12" fill="white" aria-hidden="true">
+        <path d="M1 12L11 1L21 12H1Z" stroke="#c8c8c8" />
+      </svg>
+      <div id="directionsModalBody" class="rw-serif-text text-[14px] leading-[1.6] text-[#1a1a1a] space-y-3.5 overflow-y-auto pr-1">
         <p class="m-0">The questions in this section address a number of important reading and writing skills. Each
           question includes one or more passages, which may include a table or graph. Read each passage and question
           carefully, and then choose the best answer to the question based on the passage(s).</p>
@@ -1914,16 +1902,16 @@
     </div>
 
     <!-- SPLIT-PANE QUESTION WORKSPACE -->
-    <div id="examQuestionSplitWorkspace" class="flex-1 flex w-full overflow-hidden relative">
+    <div id="examQuestionSplitWorkspace" class="flex-1 flex w-full overflow-hidden relative z-10">
       <!-- Left Passage Pane -->
-      <div id="leftPassagePane" class="h-full overflow-y-auto pt-7 pb-12 pl-[56px] pr-[64px]" style="width: 50%;">
+      <div id="leftPassagePane" class="h-full overflow-y-auto pt-7 pb-16 pl-[46px] pr-[38px]" style="width: 50%;">
         <div id="passageTextContainer"
-          class="selectable-exam-text rw-serif-text w-full max-w-[720px] text-[14.2px] leading-[1.58] text-[#1a1a1a]">
+          class="selectable-exam-text exam-text-target rw-serif-text w-full max-w-[720px] text-[13.6px] leading-[1.56] text-[#1a1a1a]">
         </div>
       </div>
 
       <!-- Vertical Resizable Divider Line & Proportional Compact Handle -->
-      <div id="splitResizer" class="w-[4px] bg-[#999999] h-full relative flex-shrink-0 cursor-col-resize">
+      <div id="splitResizer" class="w-[4px] bg-[#969696] h-full relative flex-shrink-0 cursor-col-resize">
         <div
           class="w-[11px] h-[22px] bg-[#1a1a1a] rounded-[2.5px] text-white flex items-center justify-center absolute top-[99px] left-1/2 -translate-x-1/2">
           <svg width="11" height="22" viewBox="0 0 11 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1934,20 +1922,20 @@
       </div>
 
       <!-- Right Question & Choices Pane -->
-      <div id="rightQuestionPane" class="h-full overflow-y-auto pt-5 pb-12 pl-[32px] pr-[45px] flex-1">
+      <div id="rightQuestionPane" class="h-full overflow-y-auto pt-[26px] pb-16 pl-[36px] pr-[46px] flex-1">
         <div id="rightQuestionInnerContainer" class="w-full max-w-[740px]">
           <!-- Question Header Bar (#questionNumberBox, Mark for Review, ABC Eliminator) with white space gap above the dashed line -->
-          <div class="w-full question-header-dashed pb-[4.5px] mb-4">
-            <div class="w-full bg-[#f0f0f0] h-[27px] flex items-center justify-between pr-2">
+          <div class="w-full question-header-dashed pb-[4.5px] mb-3.5">
+            <div class="w-full bg-[#f0f0f0] h-[26px] flex items-center justify-between pr-2">
               <div class="flex items-center gap-2.5 h-full">
                 <div id="questionNumberBox"
-                  class="w-[27px] h-[27px] bg-[#1d1d1d] text-white text-[14px] font-bold flex items-center justify-center select-none flex-shrink-0">
+                  class="w-[26px] h-[26px] bg-[#1d1d1d] text-white text-[13.5px] font-bold flex items-center justify-center select-none flex-shrink-0">
                   1
                 </div>
                 <button type="button" id="markForReviewBtn" onclick="toggleMarkForReview()"
-                  class="inline-flex items-center gap-1.5 text-[12.5px] text-[#1d1d1d] bg-transparent border-0 cursor-pointer group p-0">
-                  <svg id="markForReviewIcon" class="w-[14px] h-[15px] flex-shrink-0" viewBox="0 0 16 18" fill="none"
-                    stroke="#1d1d1d" stroke-width="1.5">
+                  class="inline-flex items-center gap-1.5 text-[12px] text-[#1d1d1d] bg-transparent border-0 cursor-pointer group p-0">
+                  <svg id="markForReviewIcon" class="w-[13px] h-[15px] flex-shrink-0" viewBox="0 0 16 18" fill="none"
+                    stroke="#1d1d1d" stroke-width="1.6">
                     <path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z" />
                   </svg>
                   <span id="markForReviewText" class="font-normal text-[#1d1d1d] group-hover:underline">Mark for
@@ -1958,7 +1946,7 @@
               <!-- ABC Eliminator Toggle Button with Hover Tooltip -->
               <div class="relative group flex items-center">
                 <button type="button" id="abcToggleBtn" onclick="toggleEliminatorMode()"
-                  class="w-[27px] h-[20px] rounded-[3.5px] border border-[#4b5563] bg-white text-[#1d1d1d] text-[9.5px] font-bold cursor-pointer relative flex items-center justify-center p-0 overflow-hidden">
+                  class="w-[27px] h-[20px] rounded-[3.5px] border border-[#555555] bg-white text-[#1d1d1d] text-[9.5px] font-bold cursor-pointer relative flex items-center justify-center p-0 overflow-hidden">
                   <span class="tracking-tighter leading-none">ABC</span>
                   <svg id="abcSlashSvg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 27 20"
                     fill="none">
@@ -1975,7 +1963,7 @@
 
           <!-- Question Stem -->
           <div id="questionPromptText"
-            class="selectable-exam-text rw-serif-text text-[14.2px] leading-[1.52] text-[#1a1a1a] mb-4">
+            class="selectable-exam-text exam-text-target rw-serif-text text-[13.6px] leading-[1.52] text-[#1a1a1a] mb-3.5">
             Which choice completes the text with the most logical and precise word or phrase?
           </div>
 
@@ -1987,25 +1975,25 @@
 
     <!-- CHECK YOUR WORK VIEW (#examReviewView) -->
     <div id="examReviewView"
-      class="hidden flex-1 bg-[#f5f5f5] flex-col items-center overflow-y-auto pt-8 pb-10 px-6 w-full">
-      <h1 class="text-[27px] font-normal text-[#1d1d1d] text-center m-0 mb-3">Check Your Work</h1>
-      <p class="text-[13.5px] text-[#222222] text-center m-0 mb-1.5">On test day, you won't be able to move on to the
+      class="hidden flex-1 flex-col items-center pt-8 pb-16 px-4 overflow-y-auto w-full bg-[#fafafa] relative z-10">
+      <h1 class="text-[25px] font-normal text-[#1d1d1d] m-0 mb-2.5 text-center">Check Your Work</h1>
+      <p class="text-[13px] text-[#222222] m-0 mb-1 text-center">On test day, you won't be able to move on to the
         next module until time expires.</p>
-      <p class="text-[13.5px] text-[#222222] text-center m-0">For these practice questions, you can click <strong
-          class="font-bold text-[#111111]">Next</strong> when you're ready to move on.</p>
+      <p class="text-[13px] text-[#222222] m-0 mb-6 text-center">For these practice questions, you can click <strong
+          class="font-bold">Next</strong> when you're ready to move on.</p>
 
       <div
-        class="w-full max-w-[650px] bg-white rounded-[8px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] border border-[#e0e0e0] px-7 py-6 mt-6">
-        <div class="flex items-center justify-between flex-wrap gap-3 pb-3.5 mb-6 border-b border-[#cccccc]">
-          <div id="reviewCardTitle" class="text-[16px] font-bold text-[#1d1d1d]">Section 1, Module 1: Reading and
+        class="w-[538px] max-w-full bg-white rounded-[8px] border border-[#dfdfdf] shadow-[0_2px_10px_rgba(0,0,0,0.07)] px-6 py-5">
+        <div class="flex items-center justify-between pb-3.5 border-b border-[#d4d4d4]">
+          <div id="reviewCardTitle" class="text-[14.5px] font-bold text-[#1d1d1d]">Section 1, Module 1: Reading and
             Writing Questions</div>
-          <div class="flex items-center gap-5 text-[12.5px] text-[#222222]">
-            <span class="inline-flex items-center gap-2">
-              <span class="unanswered-legend-icon w-[16px] h-[16px] inline-block relative flex-shrink-0"></span>
+          <div class="flex items-center gap-4 text-[11.5px] text-[#222222]">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="unanswered-legend-icon w-[15px] h-[15px] relative inline-block flex-shrink-0"></span>
               <span>Unanswered</span>
             </span>
             <span class="inline-flex items-center gap-1.5">
-              <svg class="w-[14px] h-[15px] text-[#c43440] flex-shrink-0" viewBox="0 0 16 18" fill="currentColor">
+              <svg class="w-[11px] h-[13px] text-[#c43440]" viewBox="0 0 16 18" fill="currentColor">
                 <path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z" />
               </svg>
               <span>For Review</span>
@@ -2014,80 +2002,65 @@
         </div>
 
         <!-- 10-Column Grid of 27 Questions -->
-        <div id="reviewGridContainer" class="grid justify-items-center mx-auto"
-          style="grid-template-columns: repeat(10, 40px); gap: 16px 16px; width: max-content;"></div>
+        <div id="reviewGridContainer" class="grid justify-items-center pt-5 pb-2 mx-auto"
+          style="grid-template-columns: repeat(10, 29px); gap: 14px 18px; width: max-content;"></div>
       </div>
     </div>
 
-    <!-- Bottom Exam Footer (Light Blue-Gray #eaedf5 below the dashed border) -->
+    <!-- Question Navigator Popover -->
+    <div id="questionNavPopover"
+        class="hidden fixed bottom-[56px] left-1/2 -translate-x-1/2 w-[406px] max-w-[95vw] bg-white border border-[#d0d0d0] rounded-[8px] shadow-[0_6px_24px_rgba(0,0,0,0.22)] px-[22px] pt-[16px] pb-[18px] z-[140]">
+        <button type="button" onclick="toggleQuestionNavPopover(false)"
+          class="absolute top-3.5 right-3.5 text-[#222222] hover:text-black bg-transparent border-0 cursor-pointer p-1 leading-none"
+          aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="text-center px-4 pb-3 border-b border-[#d4d4d4]">
+          <div id="navPopoverTitle" class="text-[15px] leading-[1.32] font-bold text-[#1d1d1d]">Section 1, Module 1: Reading and Writing Questions</div>
+        </div>
+        <div class="flex items-center justify-center gap-5 py-2.5 border-b border-[#d4d4d4] text-[11.5px] text-[#222222]">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-[13px] h-[14px] text-[#1d1d1d]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2">
+              <path d="M12 21s-7-5.8-7-11.5A7 7 0 0 1 19 9.5C19 15.2 12 21 12 21z" />
+              <circle cx="12" cy="9.5" r="2.3" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Current</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="unanswered-legend-icon w-[14px] h-[14px] relative inline-block flex-shrink-0"></span>
+            <span>Unanswered</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-[10.5px] h-[12px] text-[#c43440]" viewBox="0 0 16 18" fill="currentColor">
+              <path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z" />
+            </svg>
+            <span>For Review</span>
+          </span>
+        </div>
+        <div id="navPopoverGrid" class="grid justify-items-center pt-[22px] pb-[18px] mx-auto"
+          style="grid-template-columns: repeat(10, 27px); gap: 12px 10px; width: max-content;"></div>
+        <div class="flex justify-center pt-1">
+          <button type="button" onclick="openCheckYourWorkScreen()"
+            class="px-4 py-1.5 rounded-full border border-[#2848c6] bg-white text-[#2848c6] hover:bg-[#eff4ff] text-[11.5px] font-bold cursor-pointer">
+            Go to Review Page
+          </button>
+        </div>
+        <div class="w-3 h-3 bg-white border-r border-b border-[#d0d0d0] rotate-45 absolute -bottom-[7px] left-1/2 -translate-x-1/2"></div>
+    </div>
+
+    <!-- Bottom Exam Footer (White background below the dashed border) -->
     <footer
-      class="h-[54px] w-full bg-[#eaedf5] exam-dashed-border-t px-7 flex items-center justify-between relative z-20">
+      class="h-[54px] w-full bg-white exam-dashed-border-t px-10 flex items-center justify-between relative z-30 flex-shrink-0">
       <!-- Left: Student Name -->
       <div id="examFooterUserName" class="text-[13.5px] font-bold text-[#1d1d1d]">Shukhrat Jurakholov</div>
 
       <!-- Center: Question X of 27 ▲ Black Pill (Hidden on Check Your Work) -->
       <div id="footerQuestionPillWrapper" class="absolute left-1/2 -translate-x-1/2">
-        <!-- Question Navigator Popup (#questionNavPopover) -->
-        <div id="questionNavPopover"
-          class="hidden absolute bottom-[46px] left-1/2 -translate-x-1/2 w-[404px] max-w-[95vw] bg-white border border-[#d0d0d0] rounded-[8px] shadow-[0_6px_24px_rgba(0,0,0,0.2)] px-[24px] pt-[15px] pb-[16px] z-50">
-          <!-- Close X button in top right -->
-          <button type="button" onclick="toggleQuestionNavPopover(false)"
-            class="absolute top-3.5 right-3.5 text-[#222222] hover:text-black bg-transparent border-0 cursor-pointer p-1 leading-none"
-            aria-label="Close">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-
-          <!-- Centered Title (1 line for Math, 2 lines for Reading and Writing) -->
-          <div class="text-center px-4">
-            <div id="navPopoverTitle" class="text-[15.5px] leading-[1.3] font-bold text-[#1d1d1d]">Section 1, Module 1:
-              Reading and Writing Questions</div>
-          </div>
-
-          <!-- Legend Row with Top & Bottom Divider Lines -->
-          <div
-            class="flex items-center justify-center gap-5 text-[12px] text-[#1d1d1d] border-t border-b border-[#cfcfcf] py-2 my-2.5">
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-[14px] h-[16px] text-[#1d1d1d] flex-shrink-0" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2.3">
-                <path d="M12 21s-7-5.8-7-11.5A7 7 0 0 1 19 9.5C19 15.2 12 21 12 21z" />
-                <circle cx="12" cy="9.5" r="2.4" fill="currentColor" stroke="none" />
-              </svg>
-              <span>Current</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="unanswered-legend-icon w-[17px] h-[17px] inline-block relative flex-shrink-0"></span>
-              <span>Unanswered</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-[13px] h-[14px] text-[#c43440] flex-shrink-0" viewBox="0 0 16 18" fill="currentColor">
-                <path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z" />
-              </svg>
-              <span>For Review</span>
-            </span>
-          </div>
-
-          <!-- 10-Column Question Grid (Tight 26x26 squares with 10px column gap & 13px row gap matching 00:11-00:27 in video) -->
-          <div id="navPopoverGrid" class="grid justify-items-center pt-3 pb-3.5 mx-auto"
-            style="grid-template-columns: repeat(10, 26px); gap: 13px 10px; width: max-content;"></div>
-
-          <!-- Go to Review Page Pill Button -->
-          <div class="flex justify-center">
-            <button type="button" onclick="toggleQuestionNavPopover(false); openCheckYourWorkScreen();"
-              class="px-[15px] py-[4px] rounded-full border border-[#2848c6] text-[#2848c6] bg-white hover:bg-[#f0f5fc] text-[12px] font-bold cursor-pointer transition-colors">
-              Go to Review Page
-            </button>
-          </div>
-
-          <!-- Bottom Triangle Pointer Caret -->
-          <div
-            class="w-3 h-3 bg-white border-r border-b border-[#d0d0d0] rotate-45 absolute -bottom-[7px] left-1/2 -translate-x-1/2">
-          </div>
-        </div>
-
         <button type="button" onclick="toggleQuestionNavPopover()"
           class="bg-[#1d1d1d] hover:bg-[#333333] text-white text-[12px] font-bold px-3.5 py-1.5 rounded-[5px] inline-flex items-center gap-1.5 cursor-pointer border-0">
           <span id="footerQuestionCounterText">Question 1 of 27</span>
@@ -2116,7 +2089,7 @@
   <!-- VIEW 5: THIS MODULE IS OVER (#screenModuleOver)                       -->
   <!-- ===================================================================== -->
   <div id="screenModuleOver"
-    class="hidden min-h-screen bg-white flex-col items-center justify-center pb-14 w-full px-4 text-center select-none">
+    class="hidden min-h-screen bg-[#f8f8f8] flex-col items-center justify-center w-full text-center px-4 select-none">
     <h1 class="text-[28px] font-normal text-[#2848c6] tracking-[-0.01em] mb-5"
       style="font-family: 'Roboto', sans-serif; font-weight: 300;">This Module Is Over</h1>
     <div class="space-y-3 text-[15.5px] font-normal text-[#1d1d1d] leading-[1.45]">
@@ -2148,110 +2121,105 @@
   <!-- VIEW 6: PRACTICE TEST BREAK SCREEN (#screenBreak)                     -->
   <!-- ===================================================================== -->
   <div id="screenBreak"
-    class="hidden h-screen bg-[#1f1f1f] text-white flex-col justify-start items-center w-full select-none relative overflow-hidden">
-    <!-- Top Right Real Battery Indicator (No gray box around it, matching Video 2 00:25-00:31) -->
-    <div class="absolute top-[14px] right-[26px] z-30 pointer-events-none">
-      <div id="breakBatteryBadge"
-        class="inline-flex items-center justify-center gap-1.5 text-[12px] font-medium text-white/95">
+    class="hidden h-screen bg-[#1d1d1d] text-white flex-col justify-between w-full overflow-hidden select-none relative">
+    <!-- Top-Right Battery Indicator -->
+    <div class="w-full pt-4 pr-7 flex justify-end flex-shrink-0">
+      <div id="breakBatteryBadge" class="inline-flex items-center justify-center gap-1.5 text-[12px] font-medium text-white/95">
         <span class="real-battery-pct">33%</span>
-        <svg id="breakBatterySvg" class="w-[22px] h-[12px] text-white/95" viewBox="0 0 22 12" fill="none">
-          <rect x="1" y="1.2" width="16.5" height="9.6" rx="1.3" stroke="currentColor" stroke-width="1.35" />
-          <rect class="real-battery-fill" data-max-width="12.5" x="3" y="3.1" width="5" height="5.8"
+        <svg id="breakBatterySvg" class="w-[22px] h-[12px] text-white/95" viewBox="0 0 20 12" fill="none">
+          <rect x="1" y="1.5" width="15" height="9" rx="1.4" stroke="currentColor" stroke-width="1.35" />
+          <rect class="real-battery-fill" data-max-width="11.4" x="2.8" y="3.2" width="11.4" height="5.6" rx="0.5"
             fill="currentColor" />
-          <rect x="18.4" y="3.7" width="1.8" height="4.6" rx="0.4" fill="currentColor" />
+          <rect x="16.8" y="3.8" width="1.7" height="4.4" rx="0.5" fill="currentColor" />
         </svg>
       </div>
     </div>
 
     <!-- STATE A: Active Break Countdown Layout (matching Video 2 scale & scrollable height) -->
-    <div id="breakCountdownContent" class="w-full h-full flex flex-col items-center relative overflow-y-auto">
+    <div id="breakCountdownContent" class="flex-1 w-full overflow-y-auto px-12 pt-4 pb-10 flex items-center justify-center">
       <div
-        class="w-full max-w-[1140px] mx-auto px-10 pt-[132px] flex flex-row items-start justify-center gap-[85px]">
-        <div class="flex flex-col items-center justify-center flex-shrink-0 mt-[129px]">
-          <div class="w-[274px] border border-white/85 rounded-[7px] px-6 pt-[21px] pb-4 text-center bg-transparent">
-            <div class="text-[16px] font-bold text-white tracking-[0.005em] mb-1">Remaining Break Time:</div>
-            <div id="breakTimerDisplay" class="text-[64px] font-bold leading-[1.05] tracking-[0.01em] text-white"
-              style="font-family: 'Roboto', sans-serif;">10:00</div>
+        class="w-full max-w-[960px] grid grid-cols-1 md:grid-cols-12 gap-8 items-center my-auto">
+        <div class="md:col-span-5 flex flex-col items-center justify-center">
+          <div class="w-[274px] rounded-[8px] border border-white/85 px-6 py-5 text-center">
+            <div class="text-[16px] font-bold tracking-tight text-white mb-1">Remaining Break Time:</div>
+            <div id="breakTimerDisplay" class="text-[64px] font-bold leading-none text-white tracking-tight">10:00</div>
           </div>
         </div>
 
-        <div class="text-left w-[530px] flex-shrink-0">
-          <h2 class="text-[30px] font-bold text-white leading-[1.24] tracking-[-0.01em] m-0 mb-4">
+        <div class="md:col-span-7 text-left pr-4">
+          <h2 class="text-[30px] font-bold text-white m-0 mb-3.5 leading-[1.22]">
             Take a Break: Do Not Close<br>Your Device
           </h2>
-          <p class="text-[15.5px] font-normal leading-[1.48] text-white/95 m-0 mb-5">
+          <p class="text-[15.5px] leading-[1.52] text-white/95 m-0 mb-6">
             After the break, a <strong class="font-bold text-white">Resume Testing Now</strong> button will appear and
             you'll start the next section.
           </p>
 
-          <div class="text-[16px] font-bold text-white mb-3.5">Follow these rules during the break:</div>
-          <ol class="list-decimal pl-[16px] m-0 space-y-4 text-[16px] font-normal leading-[1.46] text-white/95">
-            <li class="pl-1">Do not disturb students who are still testing.</li>
-            <li class="pl-1">Do not exit the app or close your laptop.</li>
-            <li class="pl-1">Do not access phones, smartwatches, textbooks, notes, or the internet.</li>
-            <li class="pl-1">Do not eat or drink near any testing device.</li>
-            <li class="pl-1">Do not speak in the testing room; outside the room, do not discuss the exam with anyone.
+          <div class="text-[16px] font-bold text-white mb-4">Follow these rules during the break:</div>
+          <ol class="list-decimal pl-5 space-y-3.5 text-[16px] leading-[1.48] text-white/95 m-0">
+            <li>Do not disturb students who are still testing.</li>
+            <li>Do not exit the app or close your laptop.</li>
+            <li>Do not access phones, smartwatches, textbooks, notes, or the internet.</li>
+            <li>Do not eat or drink near any testing device.</li>
+            <li>Do not speak in the testing room; outside the room, do not discuss the exam with anyone.
             </li>
           </ol>
         </div>
       </div>
 
-      <!-- Tiny, Almost-Invisible Skip Break Countdown Option at Bottom-Left Corner -->
-      <button type="button" id="skipBreakTinyBtn" onclick="showResumeTestingPrompt()" title="Finish break countdown"
-        class="fixed bottom-1 left-2 text-[9px] text-white opacity-[0.07] hover:opacity-20 bg-transparent border-0 p-1 leading-none select-none cursor-pointer z-50">
-        Skip
-      </button>
     </div>
 
     <!-- STATE B: Post-Countdown "Resume Testing Now" Screen (matching Video 1 without subtitle) -->
     <div id="breakResumeContent"
-      class="hidden w-full h-full flex-col items-center justify-start pt-[165px] text-center px-6">
-      <h1 class="text-[29px] font-bold text-white tracking-[-0.01em] leading-[1.2] m-0 mb-8">Resume Testing Now</h1>
+      class="hidden flex-1 w-full flex-col items-center pt-[165px] px-4 text-center">
+      <h1 class="text-[29px] font-bold text-white m-0 mb-5">Resume Testing Now</h1>
       <button type="button" onclick="resumeTestingAfterBreak()"
-        class="bg-[#f2e205] hover:bg-[#e5d600] text-[#111111] font-bold text-[14px] px-[22px] py-[11px] rounded-full border border-[#1d1d1d] cursor-pointer transition-colors">
+        class="btn-bb-yellow px-5 py-2.5 text-[13.5px] font-bold cursor-pointer">
         Resume Testing
       </button>
     </div>
 
-    <!-- Bottom Left Student Name -->
-    <div id="breakFooterUserName"
-      class="fixed bottom-[24px] left-[38px] text-[18px] font-bold text-white z-30 pointer-events-none">
-      Shukhrat Jurakholov
-    </div>
+    <footer class="w-full h-[52px] px-10 flex items-center justify-between flex-shrink-0 relative">
+      <div id="breakFooterUserName" class="text-[15px] font-bold text-white cursor-default">
+        Shukhrat Jurakholov
+      </div>
+      <button type="button" id="skipBreakTinyBtn" onclick="showResumeTestingPrompt()"
+        class="absolute bottom-[2px] left-[6px] text-[8px] font-normal text-white/10 hover:text-white/35 bg-transparent border-0 p-[2px] leading-none cursor-pointer transition">
+        skip
+      </button>
+    </footer>
   </div>
 
   <!-- ===================================================================== -->
   <!-- VIEW 7: CONGRATULATIONS / EXAM COMPLETE SCREEN (#screenCongrats)      -->
   <!-- ===================================================================== -->
   <div id="screenCongrats"
-    class="hidden min-h-screen bg-[#f3f4f6] flex-col items-center justify-start pt-[55px] pb-14 w-full px-4 text-center select-none relative overflow-hidden">
+    class="hidden min-h-screen bg-[#f4f5f7] flex-col items-center justify-start pt-14 px-4 w-full text-center relative overflow-hidden select-none">
     <!-- Animated Confetti Canvas Overlay -->
-    <canvas id="congratsConfettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+    <canvas id="congratsConfettiCanvas" class="fixed inset-0 pointer-events-none z-20"></canvas>
 
     <!-- Main Congratulations Content -->
     <div class="relative z-10 flex flex-col items-center max-w-[540px] w-full">
-      <h1 class="text-[28px] text-[#395ac9] tracking-[-0.01em] leading-[1.2] m-0 mb-3"
-        style="font-family: 'Roboto', sans-serif; font-weight: 300;">
+      <h1 class="text-[31px] font-light text-[#2848c6] m-0 mb-2.5"
+        style="font-family: 'Roboto', sans-serif;">
         Congratulations!
       </h1>
-      <p class="text-[13px] font-normal text-[#1d1d1d] leading-[1.4] m-0 mb-[26px]">
+      <p class="text-[14.5px] text-[#222222] m-0 mb-7">
         The test is complete, and your answers have been submitted.
       </p>
 
       <div
-        class="w-[365px] max-w-full bg-white rounded-[8px] shadow-[0_1px_6px_rgba(0,0,0,0.07)] border border-[#dcdcdc] px-6 pt-[25px] pb-[19px] text-center">
-        <div class="text-[13.5px] leading-[1.45] text-[#1d1d1d]">
-          <p class="m-0 font-bold text-[#141414] mb-3">
-            Your proctor will dismiss you<br>when it's time to go.
-          </p>
-          <p class="m-0 font-normal text-[#262626]">
-            Please be quiet; other students<br>may still be testing.
-          </p>
+        class="w-[410px] max-w-full bg-white rounded-[8px] border border-[#dcdcdc] shadow-[0_2px_8px_rgba(0,0,0,0.07)] px-8 py-7 mb-7 text-center">
+        <div class="text-[15px] font-bold text-[#1d1d1d] leading-[1.45] mb-3">
+          Your proctor will dismiss you<br>when it's time to go.
+        </div>
+        <div class="text-[13.5px] font-normal text-[#333333] leading-[1.45]">
+          Please be quiet; other students<br>may still be testing.
         </div>
       </div>
 
       <button type="button" onclick="returnToHomeDashboard()"
-        class="btn-bb-yellow mt-6 px-[19px] py-[7px] text-[12px] font-bold cursor-pointer">
+        class="btn-bb-yellow px-6 py-2 text-[13px] font-bold cursor-pointer">
         Return to Homepage
       </button>
     </div>

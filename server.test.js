@@ -133,10 +133,12 @@ test('requires a server-issued local session and forwards allowlisted requests',
     assert.equal(asset.status, 200);
     assert.ok((await asset.text()).length > 0);
   }
-  const wallpaper = await fetch(`${appUrl}/walpaper.png`);
-  assert.equal(wallpaper.status, 200);
-  assert.match(wallpaper.headers.get('content-type'), /image\/png/);
-  assert.ok((await wallpaper.arrayBuffer()).byteLength > 0);
+  for (const wallpaperPath of ['/wallpaper.png', '/walpaper.png']) {
+    const wallpaper = await fetch(`${appUrl}${wallpaperPath}`);
+    assert.equal(wallpaper.status, 200);
+    assert.match(wallpaper.headers.get('content-type'), /image\/png/);
+    assert.ok((await wallpaper.arrayBuffer()).byteLength > 0);
+  }
   assert.match(homepage.headers.get('set-cookie'), /HttpOnly/);
   assert.match(homepage.headers.get('set-cookie'), /SameSite=Strict/);
   const cookie = homepage.headers.get('set-cookie').split(';')[0];

@@ -432,11 +432,11 @@ function selectPersonalConfirm(isYes) {
     const yesLbl = document.getElementById('personalYesLabel');
     const noLbl = document.getElementById('personalNoLabel');
     if (isYes) {
-        yesLbl.className = 'flex items-center justify-center gap-2.5 h-full cursor-pointer bg-[#cbdcf0] text-[13px] font-semibold text-[#1d1d1d]';
-        noLbl.className = 'flex items-center justify-center gap-2.5 h-full cursor-pointer bg-white border-l border-[#d6d6d6] text-[13px] font-semibold text-[#1d1d1d]';
+        yesLbl.className = 'flex items-center justify-center gap-[9px] h-full cursor-pointer bg-[#cbdcf0] text-[13.5px] font-bold text-[#141414]';
+        noLbl.className = 'flex items-center justify-center gap-[9px] h-full cursor-pointer bg-white border-l border-[#cccccc] text-[13.5px] font-bold text-[#141414]';
     } else {
-        noLbl.className = 'flex items-center justify-center gap-2.5 h-full cursor-pointer bg-[#cbdcf0] border-l border-[#d6d6d6] text-[13px] font-semibold text-[#1d1d1d]';
-        yesLbl.className = 'flex items-center justify-center gap-2.5 h-full cursor-pointer bg-white text-[13px] font-semibold text-[#1d1d1d]';
+        noLbl.className = 'flex items-center justify-center gap-[9px] h-full cursor-pointer bg-[#cbdcf0] border-l border-[#cccccc] text-[13.5px] font-bold text-[#141414]';
+        yesLbl.className = 'flex items-center justify-center gap-[9px] h-full cursor-pointer bg-white text-[13.5px] font-bold text-[#141414]';
     }
 }
 
@@ -603,10 +603,10 @@ function updateStartCodeButtonState() {
     const filled = Array.from(startCodeBoxes).every(b => b.value.trim().length === 1);
     if (filled) {
         startTestBtn.disabled = false;
-        startTestBtn.className = 'px-6 py-2 text-[12.5px] font-bold rounded-full border border-[#1f1f1f] bg-[#f4e300] text-[#111111] cursor-pointer transition';
+        startTestBtn.className = 'px-6 py-2 text-[12.5px] font-bold rounded-full border border-[#1f1f1f] bg-[#FEDB00] text-[#111111] cursor-pointer transition';
     } else {
         startTestBtn.disabled = true;
-        startTestBtn.className = 'px-6 py-2 text-[12.5px] font-bold rounded-full border border-[#9ca3af] bg-[#ede580] text-[#555555] cursor-not-allowed transition';
+        startTestBtn.className = 'px-6 py-2 text-[12.5px] font-bold rounded-full border border-[#b5b9c0] bg-[#e2e5e9] text-[#757575] cursor-not-allowed transition';
     }
 }
 
@@ -1621,8 +1621,8 @@ function syncMathQuestionWorkspaceLayout() {
     };
 
     if (currentSectionNum !== 2) {
-        rightPane.style.paddingLeft = '52px';
-        rightPane.style.paddingRight = '56px';
+        rightPane.style.paddingLeft = '36px';
+        rightPane.style.paddingRight = '46px';
         rightInner.className = 'w-full max-w-[740px]';
         resetInnerStyles();
         return;
@@ -1822,6 +1822,7 @@ let eliminatorModeActive = false;
 let examTimerSeconds = 32 * 60;
 let examTimerInterval = null;
 let timerVisible = true;
+let waitingForDirectionsCloseToStartTimer = false;
 let highlightModeActive = false;
 let highlightTooltipTimer = null;
 let activeHighlightEl = null;
@@ -2305,10 +2306,21 @@ function launchExamModule(modNum, secNum = 1) {
     showAppView('screenExam');
     showQuestionWorkspace();
     renderCurrentQuestion();
-    startExamCountdown();
 
-    // Render closed first, then pop open Directions modal after 180ms on Section 1 Module 1
+    waitingForDirectionsCloseToStartTimer = false;
     toggleDirectionsModal(false);
+    if (secNum === 2 && modNum === 1) {
+        waitingForDirectionsCloseToStartTimer = true;
+        const timerButton = document.getElementById('toggleTimerBtn');
+        if (timerButton) timerButton.textContent = 'Hide';
+        updateExamTimerUI();
+        setTimeout(() => {
+            toggleDirectionsModal(true);
+        }, 180);
+    } else {
+        startExamCountdown();
+    }
+
     if (secNum === 1 && modNum === 1) {
         setTimeout(() => {
             toggleDirectionsModal(true);
@@ -2377,6 +2389,10 @@ function toggleDirectionsModal(forceState) {
         pop.classList.remove('flex');
         if (backdrop) backdrop.classList.add('hidden');
         caret.style.transform = 'rotate(0deg)';
+        if (waitingForDirectionsCloseToStartTimer) {
+            waitingForDirectionsCloseToStartTimer = false;
+            startExamCountdown();
+        }
     }
 }
 
@@ -2532,44 +2548,32 @@ function renderQuestionNavPopoverGrid() {
     for (let i = 0; i < totalQ; i++) {
         const isAnswered = state.answers[i] !== null;
         const isFlagged = state.flagged[i];
-        const isCurrent = i === currentQuestionIdx;
+        const isCurrent = !inCheckYourWorkView && i === currentQuestionIdx;
 
         const btn = document.createElement('button');
         btn.type = 'button';
         if (isAnswered) {
-            btn.className = 'w-[26px] h-[26px] bg-[#2848c6] text-white font-bold text-[17px] tracking-[-0.03em] flex items-center justify-center cursor-pointer border-0 relative select-none hover:bg-[#1f39a3] p-0';
-            btn.innerHTML = `<span class="leading-none ${isCurrent ? '-translate-y-[1.5px]' : ''}">${i + 1}</span>${isCurrent ? `<span class="absolute bottom-[2.5px] left-1/2 -translate-x-1/2 ${i + 1 >= 10 ? 'w-[17px]' : 'w-[11px]'} h-[1.8px] bg-white"></span>` : ''}`;
+            btn.className = 'w-[27px] h-[27px] bg-[#2848c6] text-white font-bold text-[14px] tracking-[-0.02em] flex items-center justify-center cursor-pointer border-0 relative select-none hover:bg-[#1f39a3] p-0';
+            btn.innerHTML = `<span class="leading-none ${isCurrent ? '-translate-y-[1px]' : ''}">${i + 1}</span>${isCurrent ? `<span class="absolute bottom-[2.5px] left-1/2 -translate-x-1/2 ${i + 1 >= 10 ? 'w-[15px]' : 'w-[10px]'} h-[1.6px] bg-white"></span>` : ''}`;
         } else {
-            btn.className = 'w-[26px] h-[26px] bg-transparent text-[#2848c6] font-bold text-[17px] tracking-[-0.03em] flex items-center justify-center cursor-pointer border-0 relative select-none p-0';
-            btn.innerHTML = `${getExactDashedBoxSvg(26)}<span class="relative z-10 leading-none ${isCurrent ? '-translate-y-[1.5px]' : ''}">${i + 1}</span>${isCurrent ? `<span class="absolute bottom-[2.5px] left-1/2 -translate-x-1/2 ${i + 1 >= 10 ? 'w-[17px]' : 'w-[11px]'} h-[1.8px] bg-[#2848c6] z-10"></span>` : ''}`;
+            btn.className = 'w-[27px] h-[27px] bg-transparent text-[#2848c6] font-bold text-[14px] tracking-[-0.02em] flex items-center justify-center cursor-pointer border-0 relative select-none hover:bg-blue-50/40 p-0';
+            btn.innerHTML = `${getExactDashedBoxSvg(27)}<span class="relative z-10 leading-none ${isCurrent ? '-translate-y-[1px]' : ''}">${i + 1}</span>${isCurrent ? `<span class="absolute bottom-[2.5px] left-1/2 -translate-x-1/2 ${i + 1 >= 10 ? 'w-[15px]' : 'w-[10px]'} h-[1.6px] bg-[#2848c6] z-10"></span>` : ''}`;
         }
 
-        if (isCurrent && isFlagged) {
-            // Both Current pin and For Review red bookmark side-by-side above the top border
-            const dualBadge = document.createElement('span');
-            dualBadge.className = 'absolute -top-[14px] left-0 right-0 flex items-center justify-between px-[0.5px] pointer-events-none z-20';
-            dualBadge.innerHTML = `
-            <svg class="w-[12.5px] h-[13.5px] text-[#1d1d1d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <path d="M12 21s-7-5.8-7-11.5A7 7 0 0 1 19 9.5C19 15.2 12 21 12 21z"/>
-              <circle cx="12" cy="9.5" r="2.4" fill="currentColor" stroke="none"/>
-            </svg>
-            <svg class="w-[10.5px] h-[11.5px] text-[#c41e24]" viewBox="0 0 16 18" fill="currentColor">
-              <path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z"/>
-            </svg>
-          `;
-            btn.appendChild(dualBadge);
-        } else if (isCurrent) {
+        if (isCurrent) {
             const pinBadge = document.createElement('span');
-            pinBadge.className = 'absolute -top-[15px] left-1/2 -translate-x-1/2 text-[#1d1d1d] pointer-events-none';
-            pinBadge.innerHTML = `<svg class="w-[13.5px] h-[14.5px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            pinBadge.className = 'absolute -top-[14px] left-1/2 -translate-x-1/2 text-[#1d1d1d] pointer-events-none z-20';
+            pinBadge.innerHTML = `<svg class="w-[12px] h-[13px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
             <path d="M12 21s-7-5.8-7-11.5A7 7 0 0 1 19 9.5C19 15.2 12 21 12 21z"/>
-            <circle cx="12" cy="9.5" r="2.4" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="9.5" r="2.3" fill="currentColor" stroke="none"/>
           </svg>`;
             btn.appendChild(pinBadge);
-        } else if (isFlagged) {
+        }
+
+        if (isFlagged) {
             const flagBadge = document.createElement('span');
-            flagBadge.className = 'absolute -top-[13px] right-[0.5px] text-[#c41e24] z-20 pointer-events-none';
-            flagBadge.innerHTML = '<svg class="w-[10.5px] h-[11.5px]" viewBox="0 0 16 18" fill="currentColor"><path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z"/></svg>';
+            flagBadge.className = 'absolute -top-[5px] -right-[4px] text-[#c43440] z-20 pointer-events-none';
+            flagBadge.innerHTML = '<svg class="w-[10px] h-[11px]" viewBox="0 0 16 18" fill="currentColor"><path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z"/></svg>';
             btn.appendChild(flagBadge);
         }
 
@@ -2604,7 +2608,7 @@ function renderCurrentQuestion() {
     const defaultPrompt = qData.prompt || 'Which choice completes the text with the most logical and precise word or phrase?';
 
     if (currentSectionNum === 1) {
-        promptEl.className = 'selectable-exam-text rw-serif-text text-[14.2px] leading-[1.52] text-[#1a1a1a] mb-4';
+        promptEl.className = 'selectable-exam-text exam-text-target rw-serif-text text-[13.6px] leading-[1.52] text-[#1a1a1a] mb-3.5';
         promptEl.style.fontFamily = "'Noto Serif', 'Source Serif 4', Georgia, 'Times New Roman', serif";
         if (state.passageHTML[currentQuestionIdx]) {
             passageEl.innerHTML = state.passageHTML[currentQuestionIdx];
@@ -2621,7 +2625,7 @@ function renderCurrentQuestion() {
         }
     } else {
         // Section 2 (Math): Noto Serif prose words + KaTeX_Main numbers/equations
-        promptEl.className = 'math-serif-text leading-[1.58] text-[#1a1a1a] mb-4';
+        promptEl.className = 'math-serif-text text-[13.6px] leading-[1.56] text-[#1a1a1a] mb-3.5';
         promptEl.style.fontFamily = "'Noto Serif', 'Source Serif 4', Georgia, 'Times New Roman', serif";
         promptEl.innerHTML = renderKaTeXInString(defaultPrompt);
     }
@@ -2793,17 +2797,17 @@ function renderCheckYourWorkGrid() {
         const btn = document.createElement('button');
         btn.type = 'button';
         if (isAnswered) {
-            btn.className = 'w-[40px] h-[40px] bg-[#2848c6] text-white font-bold text-[20px] tracking-[-0.03em] flex items-center justify-center cursor-pointer border-0 relative select-none hover:bg-[#1f39a3]';
+            btn.className = 'w-[29px] h-[29px] bg-[#2848c6] text-white font-bold text-[15px] tracking-[-0.02em] flex items-center justify-center cursor-pointer border-0 relative select-none hover:bg-[#1f39a3] p-0';
             btn.innerHTML = `<span class="leading-none">${i + 1}</span>`;
         } else {
-            btn.className = 'w-[40px] h-[40px] bg-transparent text-[#2848c6] font-bold text-[20px] tracking-[-0.03em] flex items-center justify-center cursor-pointer border-0 relative select-none';
-            btn.innerHTML = `${getExactDashedBoxSvg(40)}<span class="relative z-10 leading-none">${i + 1}</span>`;
+            btn.className = 'w-[29px] h-[29px] bg-transparent text-[#2848c6] font-bold text-[15px] tracking-[-0.02em] flex items-center justify-center cursor-pointer border-0 relative select-none hover:bg-blue-50/40 p-0';
+            btn.innerHTML = `${getExactDashedBoxSvg(29)}<span class="relative z-10 leading-none">${i + 1}</span>`;
         }
 
         if (isFlagged) {
             const flagBadge = document.createElement('span');
             flagBadge.className = 'absolute -top-[5px] -right-[5px] text-[#c43440] z-20 pointer-events-none';
-            flagBadge.innerHTML = '<svg class="w-[13px] h-[14px]" viewBox="0 0 16 18" fill="currentColor"><path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z"/></svg>';
+            flagBadge.innerHTML = '<svg class="w-[11px] h-[12px]" viewBox="0 0 16 18" fill="currentColor"><path d="M2 1.5C2 0.95 2.45 0.5 3 0.5H13C13.55 0.5 14 0.95 14 1.5V17L8 13.2L2 17V1.5Z"/></svg>';
             btn.appendChild(flagBadge);
         }
 
